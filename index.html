@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MA1300 复习手册 · 按章节整理（含手写证明）</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script src="data.js"></script>
+<style>
+:root{
+  --bg:#f5f6f9; --panel:#ffffff; --ink:#1c2030; --muted:#69728a; --line:#e2e5ee;
+  --brand:#2f31a6; --brand-soft:#eef0ff; --red:#c0392b; --red-soft:#fff0ee;
+  --green:#0f7a52; --green-soft:#e9f7f0; --amber:#9a6a00; --amber-soft:#fff6e0;
+  --shadow:0 1px 3px rgba(24,30,60,.07),0 8px 24px rgba(24,30,60,.05);
+}
+body.dark{
+  --bg:#11131a; --panel:#1a1d27; --ink:#e8eaf2; --muted:#98a0b6; --line:#2b3040;
+  --brand:#9fa2ff; --brand-soft:#25284a; --red:#ff8a7a; --red-soft:#3a2320;
+  --green:#63d6a4; --green-soft:#17332a; --amber:#f0c46a; --amber-soft:#332917;
+  --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.75}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- layout ---------- */
+#side{position:fixed;left:0;top:0;bottom:0;width:246px;background:var(--panel);
+  border-right:1px solid var(--line);overflow-y:auto;z-index:20;padding:22px 14px 40px}
+#side .logo{font-size:17px;font-weight:750;letter-spacing:.3px;padding:0 10px 4px}
+#side .logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:1.2px;margin-top:3px}
+#side .stat{display:flex;gap:6px;flex-wrap:wrap;padding:12px 10px 16px}
+#side .stat span{font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:20px;padding:2px 9px}
+#side nav a{display:block;padding:8px 11px;border-radius:8px;color:var(--ink);font-size:13.5px;
+  margin-bottom:2px;border-left:3px solid transparent}
+#side nav a:hover{background:var(--bg);text-decoration:none}
+#side nav a.active{background:var(--brand-soft);border-left-color:var(--brand);color:var(--brand);font-weight:650}
+#side nav .grp{font-size:10.5px;letter-spacing:1.4px;color:var(--muted);padding:16px 11px 5px;font-weight:700}
+#side .tip{font-size:11.5px;color:var(--muted);padding:14px 11px;line-height:1.65;
+  border-top:1px solid var(--line);margin-top:18px}
+
+#main{margin-left:246px;padding:0 34px 90px;max-width:1240px}
+#top{position:sticky;top:0;background:var(--bg);z-index:15;padding:18px 0 14px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#top h1{font-size:20px;margin:0;font-weight:750;flex:1;min-width:210px}
+#top h1 em{font-style:normal;color:var(--muted);font-size:12px;font-weight:500;display:block;margin-top:2px}
+#q{width:250px;padding:9px 13px;border:1px solid var(--line);border-radius:9px;
+  background:var(--panel);color:var(--ink);font-size:13px;outline:none}
+#q:focus{border-color:var(--brand)}
+.btn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:9px;padding:8px 13px;font-size:12.5px;white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+#searchinfo{font-size:12px;color:var(--muted)}
+
+.hero{background:linear-gradient(120deg,#2f31a6,#4b3fb8 60%,#7b3fa0);color:#fff;
+  border-radius:16px;padding:26px 30px;margin:22px 0 8px;box-shadow:var(--shadow)}
+.hero h2{margin:0 0 8px;font-size:24px;letter-spacing:.4px}
+.hero p{margin:0;opacity:.9;font-size:13.5px}
+.hero .pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.hero .pills b{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;padding:4px 12px;font-size:12px;font-weight:500}
+
+section.chapter{scroll-margin-top:80px;padding-top:30px}
+.ch-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--brand);
+  padding-bottom:10px;margin-bottom:6px;flex-wrap:wrap}
+.ch-num{font-size:34px;font-weight:800;color:var(--brand);line-height:1}
+.ch-head h2{margin:0;font-size:22px;font-weight:750}
+.ch-head .sub{color:var(--muted);font-size:12.5px;margin-left:auto}
+.ch-meta{font-size:12px;color:var(--muted);margin:10px 0 16px}
+.ch-meta code{background:var(--panel);border:1px solid var(--line);border-radius:5px;
+  padding:1px 6px;font-size:11.5px;color:var(--ink)}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}
+.toc span{background:var(--brand-soft);color:var(--brand);border-radius:6px;
+  padding:3px 10px;font-size:12px;font-weight:600}
+
+h3.sec{font-size:15px;margin:26px 0 12px;padding-left:11px;border-left:4px solid var(--brand);
+  letter-spacing:.3px}
+h3.sec small{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  box-shadow:var(--shadow);overflow:hidden}
+.card-h{padding:11px 15px 8px;font-weight:680;font-size:14px;display:flex;
+  align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:2px 7px;border-radius:5px;
+  background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.tag.thm{background:var(--red-soft);color:var(--red)}
+.tag.prop{background:var(--green-soft);color:var(--green)}
+.tag.def{background:var(--amber-soft);color:var(--amber)}
+.card-b{padding:0 15px 13px;font-size:13.3px;color:var(--ink)}
+.card-b p{margin:6px 0}
+.card-b ul{margin:6px 0;padding-left:20px}
+.card-b li{margin:3px 0}
+.src{font-size:11px;color:var(--muted);margin-top:9px!important;
+  border-top:1px dashed var(--line);padding-top:7px}
+.math-block{background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;margin:9px 0;overflow-x:auto;text-align:center;font-size:14px}
+.math-block .katex-display{margin:.35em 0}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);
+  padding:9px 13px;border-radius:0 8px 8px 0;font-size:12.8px;margin:12px 0}
+.note.red{border-color:var(--red);background:var(--red-soft)}
+.note.green{border-color:var(--green);background:var(--green-soft)}
+
+/* proofs */
+.proof{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);
+  border-radius:0 12px 12px 0;padding:16px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.proof h4{margin:0 0 4px;font-size:15.5px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.proof h4 .src{border:0;padding:0;margin:0;font-weight:400}
+.proof .step{display:flex;gap:12px;margin:10px 0;font-size:13.4px}
+.proof .step .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--red-soft);
+  color:var(--red);font-weight:700;font-size:11.5px;display:flex;align-items:center;
+  justify-content:center;margin-top:2px}
+.proof .step .t{flex:1}
+.qed{text-align:right;color:var(--red);font-weight:700;font-size:13px;margin-top:6px}
+.chain{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 18px;font-size:13px}
+.chain b{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 11px}
+.chain i{font-style:normal;color:var(--muted)}
+
+/* gallery */
+.gal-box{margin:12px 0 6px}
+.load-btn{background:var(--panel);border:1px dashed var(--brand);color:var(--brand);
+  border-radius:9px;padding:9px 15px;cursor:pointer;font-size:12.8px;font-weight:600}
+.load-btn:hover{background:var(--brand-soft)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  gap:10px;margin-top:12px}
+.thumb{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  overflow:hidden;cursor:zoom-in;padding:0;text-align:left;box-shadow:var(--shadow)}
+.thumb img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.thumb .lb{font-size:10.5px;color:var(--muted);padding:5px 8px;display:block;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb.hand{border-color:var(--red)}
+.thumb.hand .lb{color:var(--red)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(8,10,18,.93);z-index:60;display:none;
+  align-items:center;justify-content:center;flex-direction:column;padding:18px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:82vh;object-fit:contain;background:#fff;border-radius:6px}
+#lb .cap{color:#cfd3e6;font-size:12.5px;margin-top:12px;text-align:center}
+#lb .close{position:absolute;top:16px;right:22px;color:#fff;font-size:30px;cursor:pointer;
+  line-height:1;background:none;border:0}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:32px;
+  cursor:pointer;background:rgba(255,255,255,.1);border:0;border-radius:8px;padding:8px 16px}
+#lb .prev{left:14px} #lb .next{right:14px}
+
+/* index table */
+table.idx{width:100%;border-collapse:collapse;background:var(--panel);
+  border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:12.8px}
+table.idx th,table.idx td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.idx th{background:var(--brand-soft);color:var(--brand);font-size:11.5px;letter-spacing:.5px}
+table.idx tr:last-child td{border-bottom:0}
+table.idx td.num{color:var(--muted);font-variant-numeric:tabular-nums}
+.badge{font-size:10.5px;padding:2px 7px;border-radius:5px;background:var(--bg);
+  border:1px solid var(--line);color:var(--muted)}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12px}
+#toTop{position:fixed;right:22px;bottom:22px;border-radius:50%;width:40px;height:40px;
+  font-size:17px;box-shadow:var(--shadow);display:none;z-index:25}
+body.no-math .math-block{font-family:"SFMono-Regular",Consolas,monospace;color:var(--muted);text-align:left}
+#mathwarn{display:none;background:var(--amber-soft);color:var(--amber);padding:9px 14px;
+  border-radius:8px;font-size:12.5px;margin:14px 0}
+body.no-math #mathwarn{display:block}
+.hide{display:none!important}
+@media(max-width:980px){
+  #side{position:relative;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  #main{margin-left:0;padding:0 18px 70px}
+  #side nav{display:flex;flex-wrap:wrap;gap:3px}
+  #side nav .grp{width:100%;padding:8px 4px 2px}
+  #side nav a{padding:6px 9px;font-size:12px}
+  #top h1{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<aside id="side">
+  <div class="logo">MA1300 复习手册<small>CHAPTER 0 – 5 · REVIEW</small></div>
+  <div class="stat">
+    <span>16 份讲义</span><span>6 章</span><span>657 页原图</span>
+  </div>
+  <nav id="nav">
+    <div class="grp">章节</div>
+    <a href="#ch0">0 · Functions 函数</a>
+    <a href="#ch1">1 · Limits 极限与连续</a>
+    <a href="#ch2">2 · Derivatives 导数</a>
+    <a href="#ch3">3 · Applications 导数应用</a>
+    <a href="#ch4">4 · Inverse Functions</a>
+    <a href="#ch5">5 · Sequences &amp; Series</a>
+    <div class="grp">专题</div>
+    <a href="#proofs">手写证明全文（LaTeX）</a>
+    <a href="#extra">补充讲义与习题课</a>
+    <a href="#index">文件索引与使用说明</a>
+  </nav>
+  <div class="tip">公式由 KaTeX 渲染，点击公式可复制 LaTeX 源码。原 PPT 页与手写页按章节分组，点击缩略图放大对照。搜索框可跨章节检索定理与证明。</div>
+</aside>
+
+<div id="main">
+  <div id="top">
+    <h1>MA1300 章节复习手册<em>原 PPT 内容 + 课堂手写证明/注释 · 全部公式 LaTeX 化</em></h1>
+    <input id="q" type="search" placeholder="搜索定理、公式、证明…">
+    <span id="searchinfo"></span>
+    <button class="btn" id="theme">切换主题</button>
+  </div>
+
+  <div class="hero">
+    <h2>从函数到 Taylor 级数，一条完整的课程主线</h2>
+    <p>16 份讲义按 Chapter 0 → 5 重排；同一章的重复课堂版本已合并，手写笔记全部保留。核心定义、定理、判别法用 LaTeX 重写，课堂手写的证明逐条转录为可复制的推导。</p>
+    <div class="pills"><b>Chapter 0–5</b><b>手写证明链 EVT → Fermat → Rolle → MVT</b><b>657 张原页可放大</b><b>全站可搜索</b></div>
+  </div>
+  <div id="mathwarn">未检测到 KaTeX（可能离线）：公式显示为 LaTeX 源码，联网后刷新即可渲染。</div>
+
+  <!-- ==================== CHAPTER 0 ==================== -->
+  <section class="chapter" id="ch0" data-ch="0">
+    <div class="ch-head"><div class="ch-num">0</div><h2>Functions 函数</h2>
+      <span class="sub">Chapter 0 · 20 张印刷幻灯片</span></div>
+    <div class="ch-meta">整理版 <code>0. Functions.pdf</code> · 本章为高中函数知识的回顾，是后续所有章节的语言基础</div>
+    <div class="toc"><span>Basic concepts</span><span>Classification</span><span>New functions from old functions</span></div>
+
+    <h3 class="sec">核心定义与性质 <small>Definitions</small></h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def 0.1</span>函数</div><div class="card-b">
+        <p>函数 \(f\) 是一个规则：对每个 \(x\in X\) 指定<b>唯一</b>一个元素 \(f(x)\in Y\)。</p>
+        <div class="math-block">\[f:X\to Y,\qquad x\mapsto f(x)\]</div>
+        <p>\(X\) 为定义域（domain），\(Y\) 为陪域；值域（range）为 \(\lbrace f(x)\mid x\in X\rbrace\)。</p>
+        <p class="src">0. Functions.pdf · 印刷第 4 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">分类</span>单射 / 满射 / 双射</div><div class="card-b">
+        <ul><li><b>one-to-one（单射）</b>：\(x_1\ne x_2\Rightarrow f(x_1)\ne f(x_2)\)；等价地用<b>水平线判别法</b>。</li>
+        <li><b>onto（满射）</b>：值域 \(=\) 陪域。</li>
+        <li><b>bijective（双射）</b>：既单又满，此时反函数存在。</li></ul>
+        <p class="src">0. Functions.pdf · 4.1 节亦再次使用（11 03.pdf 印刷第 4–7 页）</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">运算</span>复合与反函数</div><div class="card-b">
+        <div class="math-block">\[(f\circ g)(x)=f\bigl(g(x)\bigr),\qquad f^{-1}(y)=x\ \iff\ f(x)=y\]</div>
+        <p>复合要求 \(g\) 的值域落在 \(f\) 的定义域内；\(f^{-1}\) 存在当且仅当 \(f\) 为一一对应。图像上 \(f\) 与 \(f^{-1}\) 关于 \(y=x\) 对称。</p>
+        <p class="src">0. Functions.pdf · 本讲义「New functions from old functions」</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">常见类</span>基本函数族</div><div class="card-b">
+        <p>多项式、有理函数、幂函数、三角函数、指数函数 \(a^x\)、对数函数 \(\log_a x\)，以及由它们经四则运算与复合得到的新函数。</p>
+        <p class="src">0. Functions.pdf · Classification of functions</p></div></div>
+    </div>
+
+    <h3 class="sec">原 PPT 页 <small>可点击放大</small></h3>
+    <div class="gal-box"><button class="load-btn" data-ch="0" data-kind="ppt">展开原 PPT 页</button><div class="gallery" id="g-0-ppt"></div></div>
+  </section>
+
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <section class="chapter" id="ch1" data-ch="1">
+    <div class="ch-head"><div class="ch-num">1</div><h2>Limits 极限与连续</h2>
+      <span class="sub">Chapter 1 · 39 张印刷幻灯片</span></div>
+    <div class="ch-meta">整理版 <code>1. Limits.pdf</code> · 课堂版 <code>09 15.pdf</code> · ε-δ 手写推导 <code>09 01.pdf</code> <code>09 08.pdf</code></div>
+    <div class="toc"><span>1.1 Tangent &amp; velocity</span><span>1.2 Limit of a function</span><span>1.3 Precise definition</span><span>1.4 Limit laws</span><span>1.5 Continuity</span><span>1.6 IVT</span></div>
+    <div class="note red"><b>本章藏着全课程唯一一条从公理出发的完整证明</b>：课堂版 <code>09 15.pdf</code> 的 PDF 物理第 70–80 页是 11 页手写笔记（插在印刷 38/39 与 39/39 之间，无印刷页码），先讲 \(\mathbb{R}\) 完备性与上确界，再用 \(c=\sup S\) 证出介值定理 IVT，第 79 页以 \(\square\) 收尾；整理版 <code>1. Limits.pdf</code> 没有这些页。逐页 LaTeX 转录见 <a href="#proof-ivt">证明专区 · ⓪ IVT</a>。</div>
+
+    <h3 class="sec">定义 <small>Definitions</small></h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def 1.1</span>极限与单侧极限</div><div class="card-b">
+        <p>若 \(x\ne a\) 充分靠近 \(a\) 时 \(f(x)\) 可任意接近 \(L\)，记作</p>
+        <div class="math-block">\[\lim_{x\to a}f(x)=L\]</div>
+        <p>右极限 \(\lim_{x\to a^+}f(x)=L\)（取 \(x&gt;a\)），左极限 \(\lim_{x\to a^-}f(x)=L\)（取 \(x&lt;a\)）。</p>
+        <div class="math-block">\[\lim_{x\to a}f(x)=L\iff \lim_{x\to a^+}f(x)=\lim_{x\to a^-}f(x)=L\]</div>
+        <p class="src">1. Limits.pdf · Definition 1.1</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag def">Def 1.2</span>无穷极限</div><div class="card-b">
+        <p>当 \(x\to a^-\)，\(f(x)\) 可任意大／任意小：</p>
+        <div class="math-block">\[\lim_{x\to a^-}f(x)=+\infty,\qquad \lim_{x\to a^-}f(x)=-\infty\]</div>
+        <p>同理可定义 \(a^+\)、双侧及 \(x\to\pm\infty\) 的情形。注意 \(\infty\) 属于 DNE 的特殊情形。</p>
+        <p class="src">1. Limits.pdf · Definition 1.2</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag def">Def 1.3</span>垂直渐近线</div><div class="card-b">
+        <p>若下列任一成立，则直线 \(x=a\) 是 \(y=f(x)\) 的垂直渐近线：</p>
+        <div class="math-block">\[\lim_{x\to a^{\pm}}f(x)=+\infty\quad\text{or}\quad\lim_{x\to a^{\pm}}f(x)=-\infty\]</div>
+        <p class="src">1. Limits.pdf · Definition 1.3</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag def">Def 1.4</span>ε–δ 精确定义</div><div class="card-b">
+        <p>\(\lim_{x\to a}f(x)=L\) 指：对<b>每个</b> \(\varepsilon&gt;0\)，<b>存在</b> \(\delta&gt;0\)，使得</p>
+        <div class="math-block">\[0&lt;\lvert x-a\rvert&lt;\delta\ \Longrightarrow\ \lvert f(x)-L\rvert&lt;\varepsilon\]</div>
+        <p>几何上：把 \(f(x)\) 约束在 \((L-\varepsilon,L+\varepsilon)\) 内所需的 \(x\) 范围。</p>
+        <p class="src">1. Limits.pdf · §1.3；手写 ε-δ 例题见 09 01.pdf / 09 08.pdf</p></div></div>
+    </div>
+
+    <h3 class="sec">命题与定理 <small>Propositions &amp; Theorems</small></h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag prop">极限法则</span>Limit laws</div><div class="card-b">
+        <p>设 \(\lim_{x\to a}f(x)\)、\(\lim_{x\to a}g(x)\) 均存在，\(c\) 为常数：</p>
+        <div class="math-block">\[\lim(f\pm g)=\lim f\pm\lim g,\quad \lim(cf)=c\lim f,\quad \lim(fg)=\lim f\cdot\lim g\]</div>
+        <div class="math-block">\[\lim\frac{f}{g}=\frac{\lim f}{\lim g}\ \ (\lim g\ne 0),\qquad \lim_{x\to a}\bigl[f(x)\bigr]^n=\Bigl[\lim_{x\to a}f(x)\Bigr]^n\]</div>
+        <p><b>Substitution property</b>：若 \(f\) 在 \(a\) 连续（如多项式、初等函数），可直接代入 \(x=a\)。</p>
+        <p class="src">1. Limits.pdf · §1.4</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">Prop 1.6</span>消去法</div><div class="card-b">
+        <p>若在 \(a\) 的某去心邻域内 \(f(x)=g(x)\ (x\ne a)\)，则</p>
+        <div class="math-block">\[\lim_{x\to a}f(x)=\lim_{x\to a}g(x)\]</div>
+        <p>这是处理 \(\frac{0}{0}\) 型（约去公因子）的依据，例：\(\lim_{x\to1}\frac{x^2-1}{x-1}=\lim_{x\to1}(x+1)=2\)。</p>
+        <p class="src">1. Limits.pdf · Proposition 1.6</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">Prop 1.7</span>比较结果</div><div class="card-b">
+        <p>若在 \(a\) 的去心邻域内 \(f(x)\le g(x)\)，且两极限存在，则</p>
+        <div class="math-block">\[\lim_{x\to a}f(x)\le\lim_{x\to a}g(x)\]</div>
+        <p>注意：即使 \(f(x)&lt;g(x)\) 严格成立，结论一般也只能取 \(\le\)。</p>
+        <p class="src">1. Limits.pdf · Proposition 1.7</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">Prop 1.8</span>夹逼定理 Squeeze</div><div class="card-b">
+        <p>若在 \(a\) 的某去心邻域内 \(f(x)\le g(x)\le h(x)\)，且</p>
+        <div class="math-block">\[\lim_{x\to a}f(x)=\lim_{x\to a}h(x)=L\quad\Longrightarrow\quad \lim_{x\to a}g(x)=L\]</div>
+        <p class="src">1. Limits.pdf · Squeeze theorem（09 15.pdf 同）</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag def">Def 1.9</span>连续性</div><div class="card-b">
+        <p>\(f\) 在 \(a\) 连续 \(\iff\)</p>
+        <div class="math-block">\[\lim_{x\to a}f(x)=f(a)\]</div>
+        <p>左连续：\(\lim_{x\to a^-}f(x)=f(a)\)；右连续同理。在开区间／闭区间上连续按逐点定义。</p>
+        <p class="src">1. Limits.pdf · Definition 1.9</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">Prop 1.11 / 1.13 / 1.14</span>连续性的封闭性</div><div class="card-b">
+        <p>若 \(f,g\) 在 \(a\) 连续，则 \(f+g,\ f-g,\ cf,\ fg,\ f/g\ (g(a)\ne0)\) 均连续。</p>
+        <p>若 \(\lim_{x\to a}g(x)=b\) 且 \(f\) 在 \(b\) 连续，则 \(\lim_{x\to a}f(g(x))=f(b)\)；故连续函数的复合仍连续。</p>
+        <p class="src">1. Limits.pdf · Composition &amp; IVT 一节</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Thm 1.15</span>介值定理 IVT</div><div class="card-b">
+        <p>设 \(f\) 在 \([a,b]\) 上连续，\(N\) 介于 \(f(a)\) 与 \(f(b)\) 之间（\(f(a)\ne f(b)\)），则存在 \(c\in(a,b)\) 使</p>
+        <div class="math-block">\[f(c)=N\]</div>
+        <p>典型应用：证明方程在区间内有根（取 \(N=0\)）。</p>
+        <div class="note">与 <b>Chapter 3 的极值定理 EVT</b> 对照：IVT 保证「取到中间值」，EVT 保证「取到最大／最小值」，两者都依赖闭区间 + 连续性。</div>
+        <div class="note green"><b>印刷 PPT 只给陈述，不给证明。</b>完整手写证明在 <code>09 15.pdf</code> 的 PDF 物理第 <b>70–80 页</b>（插在印刷 38/39 与 39/39 之间、本身无印刷页码的手写页），以 \(c=\sup S\) 为核心，第 79 页以 \(\square\) 证毕。已逐页 LaTeX 转录至 <a href="#proof-ivt">证明专区 · ⓪ IVT</a>。</div>
+        <p class="src">1. Limits.pdf 印刷 38/39（= 09 15.pdf 物理 p.69）；应用例题见印刷 39/39</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">引例</span>切线与速度</div><div class="card-b">
+        <p>抛物线 \(y=x^2\) 在 \(P(1,1)\) 的切线斜率由割线斜率极限给出：</p>
+        <div class="math-block">\[m=\lim_{Q\to P}m_{PQ}=\lim_{x\to1}\frac{x^2-1}{x-1}=2\]</div>
+        <p>这既是导数的动机，也是 Example 1.1。</p>
+        <p class="src">1. Limits.pdf · Example 1.1</p></div></div>
+    </div>
+
+    <h3 class="sec">课堂手写笔记 <small>ε-δ 证明与极限计算</small></h3>
+    <div class="gal-box"><button class="load-btn" data-ch="1" data-kind="hand">展开手写笔记</button><div class="gallery" id="g-1-hand"></div></div>
+    <h3 class="sec">原 PPT 页</h3>
+    <div class="gal-box"><button class="load-btn" data-ch="1" data-kind="ppt">展开原 PPT 页</button><div class="gallery" id="g-1-ppt"></div></div>
+  </section>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <section class="chapter" id="ch2" data-ch="2">
+    <div class="ch-head"><div class="ch-num">2</div><h2>Derivatives 导数</h2>
+      <span class="sub">Chapter 2 · 37 张印刷幻灯片</span></div>
+    <div class="ch-meta">课堂版 <code>09 20 (friday).pdf</code>（含 21 页手写批注）</div>
+    <div class="toc"><span>2.1 Rates of change</span><span>2.2 Derivative as a function</span><span>2.3 Differentiation formulas</span><span>2.4 Trigonometric</span><span>2.5 Chain rule</span><span>2.6 Implicit</span><span>2.7 Applications</span><span>2.8 Related rates</span></div>
+
+    <h3 class="sec">定义与基本性质</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def 2.1</span>导数</div><div class="card-b">
+        <div class="math-block">\[f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\]</div>
+        <p>等价写法 \(f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\)。切线方程：\(y-f(a)=f'(a)(x-a)\)。</p>
+        <p class="src">09 20 (friday).pdf · Definition 2.1</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">Prop 2.3</span>可导 ⇒ 连续</div><div class="card-b">
+        <p>\(f\) 在 \(a\) 可导 \(\Rightarrow\) \(f\) 在 \(a\) 连续。<b>反之不成立</b>：\(f(x)=\lvert x\rvert\) 在 \(x=0\) 连续但不可导。</p>
+        <p class="src">09 20 (friday).pdf · Differentiability and continuity</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">例</span>用定义求导</div><div class="card-b">
+        <div class="math-block">\[\frac{d}{dx}\sqrt{x}=\lim_{h\to0}\frac{\sqrt{x+h}-\sqrt{x}}{h}=\lim_{h\to0}\frac{1}{\sqrt{x+h}+\sqrt{x}}=\frac{1}{2\sqrt{x}},\quad x&gt;0\]</div>
+        <p>同理可证 \(\frac{d}{dx}x^n=nx^{n-1}\)（\(n\in\mathbb{Z}\)）。</p>
+        <p class="src">09 20 (friday).pdf · Ex. after §2.2</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">法则</span>求导公式汇总</div><div class="card-b">
+        <div class="math-block">\[(cf)'=cf',\quad (f\pm g)'=f'\pm g',\quad (fg)'=f'g+fg',\quad \Bigl(\frac{f}{g}\Bigr)'=\frac{f'g-fg'}{g^2}\]</div>
+        <div class="math-block">\[\frac{d}{dx}x^n=nx^{n-1},\quad (e^x)'=e^x,\quad (\sin x)'=\cos x,\quad (\cos x)'=-\sin x\]</div>
+        <p><b>链式法则</b>：\(\frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)\)，即 \(\frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}\)。</p>
+        <p class="src">09 20 (friday).pdf · §2.3–2.5</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">技巧</span>隐函数与对数求导</div><div class="card-b">
+        <p>隐函数：等式两边对 \(x\) 求导，把 \(y\) 视为 \(y(x)\)，再解出 \(y'\)。</p>
+        <p>对数求导：对 \(y=f(x)\) 取 \(\ln\)，由 \((\ln y)'=y'/y\) 解出 \(y'\)，适合幂指函数与多因子乘积。</p>
+        <p class="src">09 20 (friday).pdf · §2.6；第 4 章 §4.4 详细展开</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">应用</span>相关变化率 Related rates</div><div class="card-b">
+        <p>球体积 \(V=\frac43\pi r^3\Rightarrow \dfrac{dV}{dt}=4\pi r^2\dfrac{dr}{dt}\)；梯子 \(x^2+y^2=25\Rightarrow x\dfrac{dx}{dt}+y\dfrac{dy}{dt}=0\)。</p>
+        <p>圆锥水罐（\(r/h=1/2\)）、两车接近（\(z^2=x^2+y^2\)）、探照灯（\(\tan\theta=x/6\)）都用「先建立几何关系 → 两边对 \(t\) 求导 → 代入瞬时值」。</p>
+        <p class="src">09 20 (friday).pdf · §2.8 例题组</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">经济</span>边际量</div><div class="card-b">
+        <p>成本 \(C(x)=10000+5x+0.01x^2\)，边际成本 \(C'(x)=5+0.02x\)，\(C'(500)=15\) 与 \(C(501)-C(500)=15.01\) 非常接近。</p>
+        <p>收益 \(R=pq\)，利润 \(P=R-C\)，边际收益 \(R'(x)\)、边际利润 \(P'(x)\)。</p>
+        <p class="src">09 20 (friday).pdf · §2.7；3.6 节再次出现</p></div></div>
+    </div>
+
+    <h3 class="sec">课堂手写笔记</h3>
+    <div class="gal-box"><button class="load-btn" data-ch="2" data-kind="hand">展开手写笔记</button><div class="gallery" id="g-2-hand"></div></div>
+    <h3 class="sec">原 PPT 页</h3>
+    <div class="gal-box"><button class="load-btn" data-ch="2" data-kind="ppt">展开原 PPT 页</button><div class="gallery" id="g-2-ppt"></div></div>
+  </section>
+
+  <!-- ==================== CHAPTER 3 ==================== -->
+  <section class="chapter" id="ch3" data-ch="3">
+    <div class="ch-head"><div class="ch-num">3</div><h2>Applications of Differentiation 导数的应用</h2>
+      <span class="sub">Chapter 3 · 40 张印刷幻灯片</span></div>
+    <div class="ch-meta">整理版 <code>3. applications.pdf</code>（红字手写） · 课堂版 <code>09 29.pdf</code>（蓝字手写） · 两版 PPT 相同，手写批注互补</div>
+    <div class="toc"><span>3.1 Maximum / Minimum</span><span>3.2 The Mean Value Theorem</span><span>3.3 From derivatives to graph</span><span>3.4 Limits at infinity</span><span>3.5 Curve sketching</span><span>3.6 Optimization</span></div>
+    <div class="note red"><b>本章是手写证明最集中的一章</b>：EVT、Fermat、Rolle、MVT 的完整手写推导在 <a href="#proofs">「手写证明全文」</a> 专区逐条 LaTeX 转录，位于各讲义 PDF 物理第 14–16、19、27–28、34–35 页（插在印刷第 7 页与第 8 页之间，无印刷页码）。</div>
+
+    <h3 class="sec">3.1 最大值与最小值</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>绝对 / 局部极值</div><div class="card-b">
+        <p>设 \(f:D\to\mathbb{R}\)，\(c\in D\)：</p>
+        <ul><li>绝对最大值：\(f(c)\ge f(x)\ \forall x\in D\)</li>
+        <li>绝对最小值：\(f(c)\le f(x)\ \forall x\in D\)</li>
+        <li>局部极大／极小：上述不等式只在 \(c\) 的某邻域内成立</li></ul>
+        <p>绝对最大／最小值统称 <b>extreme values</b>。</p>
+        <div class="note">讲义特别注明：按定义，<b>端点不能成为局部极值点</b>（"A local max/min for \(f\) cannot be an endpoint by definition"）。</div>
+        <p class="src">3. applications.pdf · 印刷第 4–6 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Thm 3.1</span>极值定理 EVT</div><div class="card-b">
+        <p>若 \(f\) 在<b>闭区间</b> \([a,b]\) 上<b>连续</b>，则存在 \(c,d\in[a,b]\) 使</p>
+        <div class="math-block">\[f(c)=\max_{x\in[a,b]}f(x),\qquad f(d)=\min_{x\in[a,b]}f(x)\]</div>
+        <p>EVT 给出的是极值的<b>充分条件</b>（存在性），不是必要条件。去掉连续性或闭区间条件都会失效，例如 \(f(x)=1/x\ (x\ne0),f(0)=0\) 与 \(y=x\) on \((0,1)\)。</p>
+        <div class="note green">完整手写证明见 <a href="#proof-evt">证明专区 · EVT</a>（\(3.\,\text{applications}.pdf\) 物理第 14–16 页，末尾有 \(\square\)）。</div>
+        <p class="src">3. applications.pdf / 09 29.pdf · 印刷第 7 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Fermat</span>Fermat's Theorem</div><div class="card-b">
+        <p>若 \(f\) 在 \(c\) 取得局部极大／极小，且 \(f'(c)\) 存在，则</p>
+        <div class="math-block">\[f'(c)=0\]</div>
+        <p>注意是<b>必要但不充分</b>：\(f(x)=x^3\) 在 \(c=0\) 有 \(f'(0)=0\) 却无局部极值；\(f(x)=\lvert x\rvert\) 在 \(0\) 有极小值但 \(f'(0)\) 不存在。因此临界点 = \(f'(c)=0\) <b>或</b> \(f'(c)\) DNE。</p>
+        <p class="src">3. applications.pdf · 印刷第 8–9 页；手写证明见 <a href="#proof-fermat">此处</a></p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">策略</span>闭区间上求绝对最值</div><div class="card-b">
+        <p>"To find absolute max/min of a continuous \(f\) on \([a,b]\): compare all function values at <b>critical numbers and endpoints</b>"：</p>
+        <div class="math-block">\[\max=\max\lbrace f(a),f(b),f(c_1),\dots,f(c_k)\rbrace\]</div>
+        <p>例：\(f(x)=3x^4-6x^2+1\) on \([-4,2]\)，临界数 \(x=0,2\)，比较 \(f(0)=1,\ f(2)=17,\ f(-4)=673\) 得最大值 \(673\)、最小值 \(1\)。</p>
+        <p class="src">3. applications.pdf · 3.1 Strategy（印刷第 10–12 页）</p></div></div>
+    </div>
+
+    <h3 class="sec">3.2 Rolle 定理与中值定理</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag thm">Rolle</span>Rolle's Theorem</div><div class="card-b">
+        <p>设 \(f\) 在 \([a,b]\) 连续、在 \((a,b)\) 可导，且 \(f(a)=f(b)\)，则存在 \(c\in(a,b)\) 使 \(f'(c)=0\)。</p>
+        <div class="math-block">\[\exists\,c\in(a,b):\quad f'(c)=0\]</div>
+        <p class="src">手写证明见 <a href="#proof-rolle">此处</a>（物理第 27–28 页）</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">MVT</span>Mean Value Theorem</div><div class="card-b">
+        <p>设 \(f\) 在 \([a,b]\) 连续、在 \((a,b)\) 可导，则存在 \(c\in(a,b)\) 使</p>
+        <div class="math-block">\[f'(c)=\frac{f(b)-f(a)}{b-a}\quad\iff\quad f(b)-f(a)=f'(c)(b-a)\]</div>
+        <p>几何：存在一点切线平行于割线 \(AB\)。手写证明用辅助函数 \(g(x)=f(x)-\ell_{AB}(x)\) 归结到 Rolle，见 <a href="#proof-mvt">此处</a>。</p>
+        <p class="src">3. applications.pdf · 印刷第 13 页；手写证明物理第 34–35 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">推论</span>MVT 的三条常用结论</div><div class="card-b">
+        <ul><li>若 \(f'(x)=0\ \forall x\in(a,b)\)，则 \(f\) 在 \([a,b]\) 上为常数。</li>
+        <li>若 \(f'(x)=g'(x)\)，则 \(f-g\) 为常数，即 \(f=g+C\)。</li>
+        <li>Ex. \(x^3+x-1=0\) 恰有一个实根（存在性用 IVT，唯一性用 MVT 反证：若有两根则 \(\exists c\) 使 \(3c^2+1=0\)，矛盾）。</li></ul>
+        <p class="src">3. applications.pdf · 3.2 Ex. Prove（印刷第 15–16 页）</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Thm 4.4</span>Cauchy 中值定理</div><div class="card-b">
+        <p>用于证明 L'Hôpital 法则：设 \(f,g\) 在 \([a,b]\) 连续、\((a,b)\) 可导，且 \(g'(x)\ne0\)，则 \(\exists c\in(a,b)\) 使</p>
+        <div class="math-block">\[\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}\]</div>
+        <p class="src">11 03.pdf · 印刷第 57 页（Theorem 4.4，L'Hôpital 一节）</p></div></div>
+    </div>
+
+    <h3 class="sec">3.3 由导数看图像</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag">I/D Test</span>单调性与一阶导数判别</div><div class="card-b">
+        <p><b>Increasing/Decreasing Test</b>：\(f'(x)&gt;0\) 在区间上 \(\Rightarrow\) 递增；\(f'(x)&lt;0\Rightarrow\) 递减。</p>
+        <p><b>First Derivative Test</b>：设 \(c\) 为连续 \(f\) 的临界数，若 \(f'\) 在 \(c\) 左正右负则局部极大；左负右正则局部极小；不变号则无极值。</p>
+        <p class="src">3. applications.pdf · 印刷第 22–24 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>凹凸与拐点</div><div class="card-b">
+        <p>若 \(f\) 的图像位于其所有切线上方，称 <b>concave upward (CU)</b>；下方为 <b>concave downward (CD)</b>。凹凸性改变且 \(f\) 连续的点 \(P\) 称 <b>inflection point</b>。</p>
+        <p><b>Concavity Test</b>：\(f''(x)&gt;0\ \forall x\in I\Rightarrow\) CU；\(f''(x)&lt;0\Rightarrow\) CD。</p>
+        <p class="src">3. applications.pdf · 印刷第 25–26 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">SDT</span>二阶导数判别法</div><div class="card-b">
+        <p>设 \(f''\) 在 \(c\) 附近连续：</p>
+        <div class="math-block">\[f'(c)=0,\ f''(c)&gt;0\ \Rightarrow\ \text{local min};\qquad f'(c)=0,\ f''(c)&lt;0\ \Rightarrow\ \text{local max}\]</div>
+        <p>例 \(f(x)=x^3-3x^2+3\)：SDT 在 \(x=3\) 有效（\(f''(3)=36&gt;0\)），在 \(x=0\) 失效（\(f''(0)=0\)），此时须回退到 FDT。讲义结论：<b>FDT 比 SDT 更 powerful</b>。</p>
+        <p class="src">3. applications.pdf · 印刷第 31–32 页</p></div></div>
+    </div>
+
+    <h3 class="sec">3.4 无穷远极限与水平渐近线</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>\(\lim_{x\to\pm\infty}f(x)=L\)</div><div class="card-b">
+        <p>\(\forall\varepsilon&gt;0,\ \exists N&gt;0:\ x&gt;N\Rightarrow\lvert f(x)-L\rvert&lt;\varepsilon\)；\(\lim_{x\to-\infty}f(x)=L\) 用 \(x&lt;-N\)。类似定义 \(\pm\infty\) 型。</p>
+        <div class="math-block">\[\text{水平渐近线 } y=L\iff \lim_{x\to+\infty}f(x)=L\ \text{或}\ \lim_{x\to-\infty}f(x)=L\]</div>
+        <p class="src">3. applications.pdf · 印刷第 33–34 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">Prop</span>幂函数与有理函数策略</div><div class="card-b">
+        <p>对 \(p&gt;0\)（\(x^p\) 有定义时）：</p>
+        <div class="math-block">\[\lim_{x\to+\infty}x^{-p}=0,\qquad \lim_{x\to+\infty}x^{p}=+\infty\]</div>
+        <p><b>Strategy</b>：对 \(\dfrac{P(x)}{Q(x)}\) 分子分母同提最高次项，</p>
+        <div class="math-block">\[P(x)=a_nx^n\bigl[1+\cdots+a_0a_n^{-1}x^{-n}\bigr],\qquad Q(x)=b_mx^m\bigl[1+\cdots+b_0b_m^{-1}x^{-m}\bigr]\]</div>
+        <p>例 \(\lim_{x\to\infty}\frac{3x^2-x-2}{5x^2+4x+1}=\frac35\)。注意 \(\lim_{x\to\infty}\sin x\) 不存在（振荡）。</p>
+        <p class="src">3. applications.pdf · 3.4 Strategy（印刷第 35–37 页）</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">3.5</span>曲线描绘 checklist</div><div class="card-b">
+        <p>① 定义域 ② 截距 ③ 对称/周期 ④ 渐近线（垂直/水平/斜） ⑤ 用 I/D Test 定增减 ⑥ 局部极值（FDT 或 SDT） ⑦ 凹凸与拐点（Concavity Test） ⑧ 作图。</p>
+        <p><b>斜渐近线</b> \(y=mx+b\)：\(\lim_{x\to\pm\infty}[f(x)-(mx+b)]=0\)。若 \(f(x)=P(x)/Q(x)\) 且 \(\deg P=\deg Q+1\)，则多项式长除即得斜渐近线（例 \(f(x)=\frac{x^3}{x^2+1}\Rightarrow y=x\)）。</p>
+        <p class="src">3. applications.pdf · 印刷第 43–47 页</p></div></div>
+    </div>
+
+    <h3 class="sec">3.6 优化与商业应用</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag">策略</span>Optimization 三步</div><div class="card-b">
+        <p>① 读懂问题、设变量并写出目标函数（某些区间 \(D\) 上的绝对最大/最小值）② 用 EVT 保证极值存在 ③ 比较所有临界点与端点。</p>
+        <p>例：用 1200 m 围栏沿河围矩形（沿河一侧不围），\(2x+y=1200\Rightarrow A=x(1200-2x)\)，最大值 \(A=300\times600=180000\,\text{m}^2\)。</p>
+        <p>例：体积 1000 cm³ 的圆柱最小材料 \(S=2\pi r^2+\frac{2000}{r}\)，得 \(r=500^{1/3}\approx5.42\) cm，\(h=2r\)。</p>
+        <p class="src">3. applications.pdf · 印刷第 48–50 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">经济</span>收益 / 成本 / 边际</div><div class="card-b">
+        <p>\(C(x)\) 成本，\(p(x)\) 需求（价格）函数，\(R(x)=xp(x)\) 收益，\(P(x)=R(x)-C(x)\) 利润；边际量分别为 \(C',R',P'\)，最优产量满足 \(R'(x)=C'(x)\)。</p>
+        <p>例：DVD 每周售 200 件、单价 350 美元，每降价 10 美元多售 20 件 → \(p(q)=450-\frac q2\)，\(R(q)=450q-\frac{q^2}{2}\)，\(R'(q)=0\Rightarrow q=450\)，降价 125 美元。</p>
+        <p class="src">3. applications.pdf · 印刷第 55–58 页</p></div></div>
+    </div>
+
+    <h3 class="sec">课堂手写笔记 <small>3. applications.pdf 红字 + 09 29.pdf 蓝字</small></h3>
+    <div class="gal-box"><button class="load-btn" data-ch="3" data-kind="hand">展开手写笔记</button><div class="gallery" id="g-3-hand"></div></div>
+    <h3 class="sec">原 PPT 页</h3>
+    <div class="gal-box"><button class="load-btn" data-ch="3" data-kind="ppt">展开原 PPT 页</button><div class="gallery" id="g-3-ppt"></div></div>
+  </section>
+
+  <!-- ==================== CHAPTER 4 ==================== -->
+  <section class="chapter" id="ch4" data-ch="4">
+    <div class="ch-head"><div class="ch-num">4</div><h2>Inverse Functions 反函数与超越函数</h2>
+      <span class="sub">Chapter 4 · 40 张印刷幻灯片</span></div>
+    <div class="ch-meta">整理版 <code>10 27 Inverse functions.pdf</code> · 课堂版 <code>11 03.pdf</code>（22 页手写） · 课堂手写 <code>10 27.pdf</code></div>
+    <div class="toc"><span>4.1 Calculus of inverse functions</span><span>4.2 Derivatives of exponential</span><span>4.3 Logarithmic function</span><span>4.4 Derivatives of logarithmic</span><span>4.5 Exponential growth and decay</span><span>4.6 Inverse trigonometric</span><span>4.7 L'Hôpital's rule</span></div>
+
+    <h3 class="sec">4.1 反函数及其求导</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>一一对应与反函数</div><div class="card-b">
+        <p>\(f\) 称为 <b>one-to-one (1-1)</b>：\(x_1\ne x_2\Rightarrow f(x_1)\ne f(x_2)\)；等价地，任一条水平线与图像最多交一次（水平线判别法）。</p>
+        <p>设 \(f:A\to B\) 为 1-1 且满射，定义 \(f^{-1}:B\to A\)：</p>
+        <div class="math-block">\[f^{-1}(y)=x\iff f(x)=y,\qquad f^{-1}\circ f=\mathrm{id}_A,\quad f\circ f^{-1}=\mathrm{id}_B\]</div>
+        <p class="src">11 03.pdf · 印刷第 4–7 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Thm 4.1 / 4.2</span>反函数的连续与可导</div><div class="card-b">
+        <p><b>Thm 4.1</b>：若 \(f\) 是 1-1 的连续函数，则 \(f^{-1}\) 也连续。<br><b>Thm 4.2</b>：若 \(f\) 1-1 可导且 \(f'(f^{-1}(a))\ne0\)，则 \(f^{-1}\) 在 \(a\) 可导。</p>
+        <div class="math-block">\[(f^{-1})'(a)=\frac{1}{f'\bigl(f^{-1}(a)\bigr)}\]</div>
+        <p>推导：对 \(f(f^{-1}(x))=x\) 两边求导，得 \(f'(f^{-1}(x))\cdot(f^{-1})'(x)=1\)。Leibniz 记法：\(\dfrac{dy}{dx}=\dfrac{1}{dx/dy}\)。</p>
+        <p class="src">11 03.pdf · 印刷第 11、13 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">例</span>反函数求导练习</div><div class="card-b">
+        <p>给定 \(f(x)=\sqrt{x-1}\)，求 \(f^{-1}\) 的定义域、值域与 \((f^{-1})'\)；讲义手写批注逐步演示了 \(f^{-1}(y)=y^2+1\) 及 \(f'(x)=\frac{1}{2\sqrt{x-1}}\) 的代入。</p>
+        <p class="src">11 03.pdf · 印刷第 10 页 + 手写第 9、12 页</p></div></div>
+    </div>
+
+    <h3 class="sec">4.2–4.4 指数与对数</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>数 \(e\) 与指数函数</div><div class="card-b">
+        <p>讲义把 \(e\) 定义为使下式成立的<b>唯一</b>数：</p>
+        <div class="math-block">\[\lim_{h\to0}\frac{e^{h}-1}{h}=1,\qquad e=\lim_{n\to\infty}\Bigl(1+\frac1n\Bigr)^n\approx2.71828\]</div>
+        <p>由此 \(\frac{d}{dx}e^x=\lim_{h\to0}\frac{e^{x+h}-e^x}{h}=e^x\lim_{h\to0}\frac{e^h-1}{h}=e^x\)，以及 \(a^x=e^{x\ln a}\)。</p>
+        <p class="src">11 03.pdf · 印刷第 22–27 页（式 4.1、4.2）</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">4.3</span>对数函数性质</div><div class="card-b">
+        <p>\(y=\log_a x\iff a^y=x\)（\(a&gt;0,a\ne1\)）；\(\log_a(a^x)=x,\ a^{\log_a x}=x\)。</p>
+        <div class="math-block">\[\log_a(xy)=\log_a x+\log_a y,\quad \log_a\frac xy=\log_a x-\log_a y,\quad \log_a(x^r)=r\log_a x\]</div>
+        <div class="math-block">\[\text{换底：}\quad \log_a b=\frac{\ln b}{\ln a}\]</div>
+        <p class="src">11 03.pdf · 印刷第 28–30 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">4.4</span>对数求导法</div><div class="card-b">
+        <div class="math-block">\[(\ln x)'=\frac1x,\qquad (\log_a x)'=\frac{1}{x\ln a},\qquad \int\frac{1}{x}\,dx=\ln\lvert x\rvert+C\]</div>
+        <p><b>技巧</b>：对 \(y=f(x)\) 两边取 \(\ln\)，求导得 \(\frac{y'}{y}=(\ln f)'\)，再解出 \(y'\)。适用于幂指函数与多因子乘除式（例 \(y=\frac{x^{3/4}\sqrt{x^2+1}}{(3x+2)^5}\)）。</p>
+        <p class="src">11 03.pdf · 印刷第 31–36 页（式 4.3–4.7）</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">4.5</span>指数增长与衰减</div><div class="card-b">
+        <p>若量的变化率与自身成正比：\(\dfrac{dy}{dt}=ky\)，则<b>唯一解</b>为</p>
+        <div class="math-block">\[y(t)=y(0)e^{kt}\]</div>
+        <p>\(k&gt;0\) 为自然增长（相对增长率 \(k\)），\(k&lt;0\) 为自然衰减。半衰期 \(T\) 满足 \(m(T)=\frac12 m_0\)。</p>
+        <p>复利：年复利 \(v(t)=v(0)(1+r)^t\)，半年 \(v(0)(1+\frac r2)^{2t}\)，月复利 \(v(0)(1+\frac r{12})^{12t}\)，<b>连续复利</b> \(v(t)=v(0)e^{rt}\)。</p>
+        <p class="src">11 03.pdf · 印刷第 38–44 页（式 4.9、4.10）</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">4.6</span>反三角函数导数</div><div class="card-b">
+        <div class="math-block">\[(\sin^{-1}x)'=\frac{1}{\sqrt{1-x^2}},\quad (\cos^{-1}x)'=-\frac{1}{\sqrt{1-x^2}},\quad (\tan^{-1}x)'=\frac{1}{1+x^2}\]</div>
+        <p>其余如 \((\sec^{-1}x)'\) 可由反函数求导公式推出。图像与定义域限制见讲义印刷第 45–48 页。</p>
+        <p class="src">11 03.pdf · Inverse cosine function / inverse range 一节</p></div></div>
+    </div>
+
+    <h3 class="sec">4.7 L'Hôpital 法则</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag thm">4.7</span>L'Hôpital's Rule</div><div class="card-b">
+        <p>设 \(f,g\) 在含 \(a\) 的开区间上可导（\(g'\ne0\)），且为 \(\frac00\) 或 \(\frac{\infty}{\infty}\) 型，则</p>
+        <div class="math-block">\[\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\]</div>
+        <p>前提是右侧极限存在（或为 \(\pm\infty\)）。<b>务必先验证型别</b>，否则误用。其他不定型 \(0\cdot\infty,\ \infty-\infty,\ 0^0,\ \infty^0,\ 1^\infty\) 需先取对数或通分化为 \(\frac00\) / \(\frac\infty\infty\)。</p>
+        <div class="note green">手写证明（构造 \(F,G\) + Cauchy MVT）见 <a href="#proof-lhopital">证明专区</a>，11 03.pdf 物理第 58–60 页。</div>
+        <p class="src">11 03.pdf · 印刷第 50–57 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">例</span>常见不定型</div><div class="card-b">
+        <p>\(\lim_{x\to1}\frac{\ln x}{x-1}=1\)（\(\frac00\) 型）；\(\lim_{x\to\pi/2^-}(\sec x-\tan x)\)（\(\infty-\infty\) 型）；\(\lim_{x\to\infty}(1+\sin 4x)^{1/x}\)、\(\lim_{x\to\pi/2}(\tan x)^{\cos x}\)（\(1^\infty,\infty^0\) 型）。</p>
+        <p class="src">11 03.pdf · 印刷第 52–56 页</p></div></div>
+    </div>
+
+    <h3 class="sec">课堂手写笔记</h3>
+    <div class="gal-box"><button class="load-btn" data-ch="4" data-kind="hand">展开手写笔记</button><div class="gallery" id="g-4-hand"></div></div>
+    <h3 class="sec">原 PPT 页</h3>
+    <div class="gal-box"><button class="load-btn" data-ch="4" data-kind="ppt">展开原 PPT 页</button><div class="gallery" id="g-4-ppt"></div></div>
+  </section>
+
+  <!-- ==================== CHAPTER 5 ==================== -->
+  <section class="chapter" id="ch5" data-ch="5">
+    <div class="ch-head"><div class="ch-num">5</div><h2>Infinite Sequences and Series 无穷数列与级数</h2>
+      <span class="sub">Chapter 5 · 78 张印刷幻灯片</span></div>
+    <div class="ch-meta">课堂版 <code>11 10.pdf</code> / <code>11 17.pdf</code> / <code>11 24.pdf</code>（同一份 PPT 的三次课 + 65 页手写批注）</div>
+    <div class="toc"><span>5.1 Sequences</span><span>5.2 Series</span><span>5.3 Comparison &amp; p-series</span><span>5.4 Alternating</span><span>5.5 Absolute convergence &amp; ratio/root</span><span>5.6 Strategy</span><span>5.7 Power series</span><span>5.8 Representations</span><span>5.9 Taylor &amp; Maclaurin</span></div>
+
+    <h3 class="sec">5.1 数列</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>数列收敛</div><div class="card-b">
+        <p>数列 \(\lbrace a_n\rbrace_{n=1}^{\infty}\)；\(\lim_{n\to\infty}a_n=L\) 指 \(\forall\varepsilon&gt;0\ \exists N\in\mathbb{Z}^+\) 使</p>
+        <div class="math-block">\[n&gt;N\ \Longrightarrow\ \lvert a_n-L\rvert&lt;\varepsilon\]</div>
+        <p>\(\lim a_n=+\infty\)：\(\forall M&gt;0\ \exists N\ \forall n&gt;N: a_n&gt;M\)。否则称发散（divergent）。</p>
+        <p class="src">11 10.pdf · 印刷第 6–7 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Thm 5.1</span>函数极限 ⇒ 数列极限</div><div class="card-b">
+        <div class="math-block">\[\lim_{x\to\infty}f(x)=L,\quad f(n)=a_n\ (n\in\mathbb{Z})\ \Longrightarrow\ \lim_{n\to\infty}a_n=L\]</div>
+        <p>因此 L'Hôpital 可用于求数列极限。极限法则、\(\lim_{n\to\infty}\frac{1}{n^p}=0\ (p&gt;0)\)、\(\lim_{n\to\infty}r^n=0\ (\lvert r\rvert&lt;1)\) 均适用。</p>
+        <p>例 \(\lim_{n\to\infty}r^n\)：\(\lvert r\rvert&lt;1\) 时为 0，\(r=1\) 时为 1，其余 DNE。</p>
+        <p class="src">11 10.pdf · 印刷第 8–15 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">Prop 5.3</span>Squeeze / 夹逼</div><div class="card-b">
+        <p>若 \(a_n\le c_n\le b_n\) 且 \(\lim a_n=\lim b_n=L\)，则 \(\lim c_n=L\)。</p>
+        <p><b>Thm 5.3</b>：若 \(\lim a_n=L\) 且 \(f\) 在 \(L\) 连续，则</p>
+        <div class="math-block">\[\lim_{n\to\infty}f(a_n)=f\bigl(\lim_{n\to\infty}a_n\bigr)=f(L)\]</div>
+        <p class="src">11 10.pdf · 印刷第 10–14 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Prop 5.4</span>单调有界收敛定理</div><div class="card-b">
+        <p>"Every bounded monotonic sequence is convergent"：</p>
+        <div class="math-block">\[a_n\ \text{递增且有上界}\ \Rightarrow\ \lim a_n\ \text{存在};\qquad a_n\ \text{递减且有下界}\ \Rightarrow\ \lim a_n\ \text{存在}\]</div>
+        <p>这是后面证明 p-级数判别法与比较判别法的关键工具（见 11 10.pdf 印刷第 43–44 页）。例 \(a_1=2,\ a_{n+1}=\frac12(a_n+6)\)：先证有界再证极限。</p>
+        <p class="src">11 10.pdf · 印刷第 17–19 页</p></div></div>
+    </div>
+
+    <h3 class="sec">5.2–5.3 级数与正项级数判别</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>级数与部分和</div><div class="card-b">
+        <p>给定 \(\lbrace a_n\rbrace\)，令部分和 \(s_n=\sum_{k=1}^{n}a_k\)；若 \(\lim_{n\to\infty}s_n=s\) 存在，则</p>
+        <div class="math-block">\[\sum_{n=1}^{\infty}a_n=s\quad(\text{收敛}),\qquad \text{否则发散}\]</div>
+        <p><b>几何级数</b>：\(\sum_{n=1}^{\infty}ar^{n-1}=\frac{a}{1-r}\)（\(\lvert r\rvert&lt;1\) 收敛），\(\lvert r\rvert\ge1\) 发散；\(s_n=\frac{a(1-r^n)}{1-r}\)。</p>
+        <p class="src">11 10.pdf · 印刷第 21–28 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag prop">Prop 5.5</span>发散判别法</div><div class="card-b">
+        <div class="math-block">\[\sum_{n=1}^{\infty}a_n\ \text{收敛}\ \Longrightarrow\ \lim_{n\to\infty}a_n=0\]</div>
+        <p>逆否：若 \(\lim a_n\ne0\) 或不存在，则级数发散。<b>但 \(\lim a_n=0\) 不能推出收敛</b>——调和级数 \(\sum\frac1n\) 发散（讲义手写页演示了分组比较）。</p>
+        <p>另外：若 \(\sum a_n\)、\(\sum b_n\) 收敛，则 \(\sum(a_n+b_n)=\sum a_n+\sum b_n\)（手写证明见 <a href="#proof-series">此处</a>）。</p>
+        <p class="src">11 10.pdf · 印刷第 29–30 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Prop 5.8</span>比较判别法</div><div class="card-b">
+        <p>设 \(\sum a_n,\sum b_n\) 均为正项级数：</p>
+        <div class="math-block">\[0\le a_n\le b_n\ (\forall n),\ \sum b_n\ \text{收敛}\ \Rightarrow\ \sum a_n\ \text{收敛}\]</div>
+        <div class="math-block">\[0\le b_n\le a_n\ (\forall n),\ \sum b_n\ \text{发散}\ \Rightarrow\ \sum a_n\ \text{发散}\]</div>
+        <p>手写证明思路（11 10.pdf 物理第 37–39 页）：由 \(\sum b_n\) 收敛得 \(B_n\) 有上界；\(S_n=\sum_{k=1}^n a_k\) 单调不减且 \(S_n\le B_n\)；由 Prop 5.4 得 \(S_n\) 收敛。</p>
+        <p class="src">11 10.pdf · 印刷第 36 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Prop 5.9</span>p-级数判别法</div><div class="card-b">
+        <div class="math-block">\[\sum_{n=1}^{\infty}\frac{1}{n^{p}}\quad\text{收敛}\iff p&gt;1\]</div>
+        <p>讲义印刷第 43–44 页给出不用积分的证明：设 \(S_n=\sum_{k=1}^{n}1/k^{p}\)，按 \(2^k\) 分组重写；\(p\le1\) 时 \(S_n\ge\sum\frac12\) 发散；\(p&gt;1\) 时部分和单调且有上界，由 Prop 5.4 收敛。</p>
+        <p><b>极限比较判别法</b>：正项级数若 \(\lim_{n\to\infty}\frac{a_n}{b_n}=c\in(0,\infty)\)，则两级数同敛散（例 \(\sum\frac{1}{n^3-1}\) 与 \(\sum\frac1{n^3}\)）。</p>
+        <p class="src">11 10.pdf · 印刷第 41–47 页</p></div></div>
+    </div>
+
+    <h3 class="sec">5.4–5.6 交错级数、绝对收敛与判别策略</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag thm">Prop 5.10</span>交错级数判别</div><div class="card-b">
+        <p>若交错级数 \(\sum_{n=1}^{\infty}(-1)^{n-1}b_n\)（\(b_n&gt;0\)）满足 ① \(b_{n+1}\le b_n\ \forall n\) ② \(\lim_{n\to\infty}b_n=0\)，则级数收敛。</p>
+        <p>例：交错调和级数 \(\sum\frac{(-1)^{n-1}}{n}\) 收敛。</p>
+        <p class="src">11 10.pdf · 印刷第 50–52 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>绝对收敛 / 条件收敛</div><div class="card-b">
+        <p>\(\sum\lvert a_n\rvert\) 收敛 \(\Rightarrow\) \(\sum a_n\) <b>绝对收敛</b>；若 \(\sum a_n\) 收敛但 \(\sum\lvert a_n\rvert\) 发散，称<b>条件收敛</b>。</p>
+        <p><b>Prop 5.11</b>：绝对收敛 \(\Rightarrow\) 收敛。</p>
+        <p class="src">11 10.pdf · 印刷第 53–54 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Prop 5.12</span>比值判别法 Ratio test</div><div class="card-b">
+        <p>设 \(L=\lim_{n\to\infty}\left\lvert\frac{a_{n+1}}{a_n}\right\rvert\)：</p>
+        <div class="math-block">\[L&lt;1\Rightarrow\text{绝对收敛};\quad L&gt;1\ \text{或}\ L=\infty\Rightarrow\text{发散};\quad L=1\Rightarrow\text{无法判定}\]</div>
+        <p class="src">11 10.pdf · 印刷第 55–56 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Prop 5.13</span>根值判别法 Root test</div><div class="card-b">
+        <p>设 \(L=\lim_{n\to\infty}\sqrt[n]{\lvert a_n\rvert}\)（或 \(\limsup\)）：</p>
+        <div class="math-block">\[L&lt;1\Rightarrow\text{绝对收敛};\quad L&gt;1\ \text{或}\ \infty\Rightarrow\text{发散};\quad L=1\Rightarrow\text{无法判定}\]</div>
+        <p>比值和根值在 \(L=1\) 时都可能失效：\(\sum\frac1{n^2}\) 收敛而 \(\sum\frac1n\) 发散，两者 \(L=1\)。</p>
+        <p class="src">11 10.pdf · 印刷第 57–59 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">5.6</span>判别策略 Strategy</div><div class="card-b">
+        <ul><li>先看 \(\lim a_n\ne0\)？→ 发散判别法。</li>
+        <li>\(p\)-级数 \(\sum 1/n^p\)（\(p&gt;1\) 收敛）、几何级数 \(\sum ar^{n-1}\)（\(\lvert r\rvert&lt;1\)）→ 直接判定或作比较对象。</li>
+        <li>与 \(p\)-级数形式相近 → 比较／极限比较判别法。</li>
+        <li>含 \(n!\)、\(c^n\) 或 \(a_n=b_n^n\) → 比值／根值判别法。</li>
+        <li>交错级数 → 交错级数判别法；判断绝对收敛则看 \(\sum\lvert a_n\rvert\)。</li></ul>
+        <p class="src">11 10.pdf · 印刷第 60 页</p></div></div>
+    </div>
+
+    <h3 class="sec">5.7–5.9 幂级数与 Taylor 级数</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag def">Def</span>幂级数与收敛半径</div><div class="card-b">
+        <div class="math-block">\[\sum_{n=0}^{\infty}c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots\]</div>
+        <p><b>Thm 5.14</b>：只有三种情形 ① \(R=0\)：仅在 \(x=a\) 收敛；② \(R=\infty\)：处处收敛；③ \(0&lt;R&lt;\infty\)：在 \(\lvert x-a\rvert&lt;R\) 收敛、\(\lvert x-a\rvert&gt;R\) 发散，端点需单独检验。</p>
+        <p class="src">11 10.pdf · 印刷第 61–66 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Thm 5.15</span>逐项求导与积分</div><div class="card-b">
+        <p>由几何级数 \(\dfrac{1}{1-x}=\sum_{n=0}^{\infty}x^n\ (\lvert x\rvert&lt;1)\) 出发，可求 \(\frac{1}{(1-x)^2}\)、\(\ln(1-x)\) 等的幂级数。</p>
+        <div class="math-block">\[\frac{d}{dx}\sum_{n=0}^{\infty}c_n(x-a)^n=\sum_{n=1}^{\infty}nc_n(x-a)^{n-1}\]</div>
+        <div class="math-block">\[\int\sum_{n=0}^{\infty}c_n(x-a)^n\,dx=C+\sum_{n=0}^{\infty}\frac{c_n}{n+1}(x-a)^{n+1}\]</div>
+        <p>逐项求导／积分后收敛半径不变（端点收敛性可能变）。</p>
+        <p class="src">11 10.pdf · 印刷第 69–75 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Thm 5.16</span>Taylor / Maclaurin 级数</div><div class="card-b">
+        <p>若 \(f\) 在 \(a\) 有幂级数表示，则系数必为 \(c_n=\dfrac{f^{(n)}(a)}{n!}\)，即</p>
+        <div class="math-block">\[T_f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n\]</div>
+        <p>\(a=0\) 时称 Maclaurin 级数。<b>Prop 5.17</b>：若余项 \(R_n(x)\to0\)，则 \(f(x)=T_f(x)\)。注意并非所有无穷可微函数都等于其 Taylor 级数（讲义给出反例 \(f(x)=e^{-1/x^2}\)）。</p>
+        <p class="src">11 10.pdf · 印刷第 76–83 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag thm">Prop 5.18</span>Taylor 定理（Lagrange 余项）</div><div class="card-b">
+        <p>若 \(f\) 充分光滑，则存在 \(c\) 介于 \(a\) 与 \(b\) 之间使</p>
+        <div class="math-block">\[R_n(b)=f(b)-T_n(b)=\frac{f^{(n+1)}(c)}{(n+1)!}(b-a)^{n+1}\]</div>
+        <p>讲义印刷第 86 页给出证明：令 \(M=\frac{R_n(b)}{(b-a)^{n+1}}\)、\(g(x)=f(x)-T_n(x)-M(x-a)^{n+1}\)，由 \(g^{(n+1)}=0\) 反复用 MVT 得结论；再用 \(\lim_{n\to\infty}\frac{x^{n+1}}{(n+1)!}=0\) 证明 \(e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}\)。</p>
+        <p class="src">11 10.pdf · 印刷第 84–89 页</p></div></div>
+
+      <div class="card"><div class="card-h"><span class="tag">公式</span>常用 Maclaurin 级数</div><div class="card-b">
+        <div class="math-block">\[\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n,\quad e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\quad \sin x,\quad \cos x,\quad \tan^{-1}x,\quad \ln(1+x),\quad (1+x)^k\]</div>
+        <p>讲义要求逐一求这些级数的收敛区间（印刷第 90–92 页），以及用 L'Hôpital / Taylor 求 \(\lim_{x\to0}\frac{e^x-1-x}{x^2}\)。</p>
+        <p class="src">11 10.pdf · 印刷第 89–93 页</p></div></div>
+    </div>
+
+    <h3 class="sec">课堂手写笔记 <small>含比较判别、p-级数、Taylor 余项推导</small></h3>
+    <div class="gal-box"><button class="load-btn" data-ch="5" data-kind="hand">展开手写笔记</button><div class="gallery" id="g-5-hand"></div></div>
+    <h3 class="sec">原 PPT 页</h3>
+    <div class="gal-box"><button class="load-btn" data-ch="5" data-kind="ppt">展开原 PPT 页</button><div class="gallery" id="g-5-ppt"></div></div>
+  </section>
+
+  <!-- ==================== HANDWRITTEN PROOFS ==================== -->
+  <section class="chapter" id="proofs" data-ch="proofs">
+    <div class="ch-head"><div class="ch-num" style="font-size:26px">✎</div><h2>手写证明全文（LaTeX 转录）</h2>
+      <span class="sub">逐页对照原手写页</span></div>
+    <div class="ch-meta">来源：<code>09 15.pdf</code>（Chapter 1 手写）、<code>3. applications.pdf</code>（红字）、<code>09 29.pdf</code>（蓝字）、<code>11 03.pdf</code>、<code>11 10.pdf</code> 的手写笔记页；页码均为 <b>PDF 物理页</b></div>
+    <div class="chain"><b>ℝ 完备性</b><i>→</i><b>IVT (Ch1 · 手写证)</b></div>
+    <div class="chain"><b>ℝ 完备性 + Boundedness Thm</b><i>→</i><b>EVT (Thm 3.1)</b><i>→</i><b>Fermat</b><i>→</i><b>Rolle</b><i>→</i><b>MVT</b><i>→</i><b>Cauchy MVT</b><i>→</i><b>L'Hôpital</b></div>
+    <div class="note">课程共有 <b>两条从实数完备性出发的证明主线</b>：Chapter 1 用 \(c=\sup S\) 完整证出介值定理 IVT（<code>09 15.pdf</code> 物理 p.70–80）；Chapter 3 用 \(\sup\) 加有界性定理证出 EVT，再由 EVT 证 Rolle、由 Rolle 证 MVT，下一章的 L'Hôpital 法则又由 Cauchy MVT 推出。唯一缺口是链上的 Boundedness Thm 讲义未证，已在 <a href="#proof-boundedness">「补 · 有界性定理的标准证明」</a>中给出讲义外补证。</div>
+
+    <style>
+      .srcpages{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+      .srcpages a{display:block;width:112px;text-align:center;font-size:10.5px;color:var(--muted);
+        border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+      .srcpages img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
+      .srcpages a:hover{border-color:var(--brand);text-decoration:none}
+      .srcpages span{display:block;padding:3px 2px}
+    </style>
+
+    <article class="proof" id="proof-ivt">
+      <h4>⓪ Intermediate Value Theorem 的证明 <span class="src">09 15.pdf · 物理第 70–80 页手写 · 第 79 页以 \(\square\) 证毕</span></h4>
+      <div class="note red"><b>这是全 16 份讲义里 IVT 唯一的证明。</b>印刷 PPT（<code>1. Limits.pdf</code> 印刷 38/39 = <code>09 15.pdf</code> 物理 p.69）只有 Theorem 1.15 的陈述，紧接着印刷 39/39 是应用例题；课堂版 <code>09 15.pdf</code> 在两者之间插入了 <b>11 页无印刷页码的手写页（物理 p.70–80）</b>，证明就在这里。</div>
+      <p><b>铺垫（p.70–73）</b>：p.70 先画 IVT 的示意图并指出两点——它是连续函数的性质，也依赖「在 \(\mathbb{R}\) 中工作」；反例取 \(\mathbb{Q}\) 上的 \(f(x)=1\) 当 \(x^2&gt;2\)、\(f(x)=-1\) 当 \(x^2&lt;2\)，它在 \(\mathbb{Q}\) 上连续却取不到 \(0\)，因为 \(\sqrt2\notin\mathbb{Q}\)。p.71 写下 <i>"completeness (axiom) for \(\mathbb{R}\)"</i>：非空有上界的 \(S\subseteq\mathbb{R}\) 必有最小上界；p.72–73 用 \(S=\lbrace 1-\tfrac1n\mid n\in\mathbb{N}_{&gt;0}\rbrace\) 与「\(\mathbb{N}\) 无上界」练习上确界。</p>
+      <p><b>定理</b>：\(f\) 在 \([a,b]\) 连续，\(N\) 介于 \(f(a),f(b)\) 之间，则 \(\exists c\in(a,b)\) 使 \(f(c)=N\)。手写笔记只证 \(N=0\)、\(f(a)&lt;0&lt;f(b)\)（一般情形把 \(f\) 换成 \(f-N\) 并按需取 \(-f\)）。</p>
+      <div class="step"><div class="n">1</div><div class="t">定义集合（p.74 标题即 <i>"Pf (of IVT)"</i>）
+        <div class="math-block">\[S:=\lbrace\,t\in[a,b]\mid f(t)\le 0\,\rbrace\]</div>
+        则 \(S\ne\varnothing\)（\(f(a)&lt;0\)，WLOG）、\(S\subseteq\mathbb{R}\)，且 \(b\) 是 \(S\) 的一个上界。</div></div>
+      <div class="step"><div class="n">2</div><div class="t">由 \(\mathbb{R}\) 的<b>完备性</b>，\(S\) 有最小上界，记 \(c:=\sup S\)；p.80 的 Remark 保证 \(S\subseteq[a,b]\Rightarrow c\in[a,b]\)。目标：<b>证 \(f(c)=0\)</b>。</div></div>
+      <div class="step"><div class="n">3</div><div class="t"><b>情形 1°：\(f(c)=\ell&lt;0\)</b>（p.75–76）。取 \(\varepsilon=-\tfrac{\ell}{2}&gt;0\)，由连续性存在 \(\delta&gt;0\) 使 \(\lvert f(x)-\ell\rvert&lt;-\tfrac{\ell}{2}\) 当 \(0&lt;\lvert x-c\rvert&lt;\delta\)。取 \(x=c+\tfrac\delta2\) 得
+        <div class="math-block">\[f\!\left(c+\tfrac\delta2\right)&lt;\ell-\tfrac{\ell}{2}=\tfrac{\ell}{2}&lt;0\ \Longrightarrow\ c+\tfrac\delta2\in S\]</div>
+        但 \(c\) 是 \(S\) 的上界，矛盾（手写写有 <i>"it's a contradiction"</i> 与 \(\to\leftarrow\)）。</div></div>
+      <div class="step"><div class="n">4</div><div class="t"><b>情形 2°：\(f(c)=\ell&gt;0\)</b>（p.77–79）。p.77 先尝试取 \(x=c-\tfrac\delta2\)，只得 \(f(c-\tfrac\delta2)&gt;\tfrac{\ell}{2}&gt;0\)，即 \(c-\tfrac\delta2\notin S\)；p.78 明确指出 <i>"This does not necessarily contradict the fact that \(c\) is a (least) upper bound, so the real proof is"</i>，随后给出真正的论证：取 \(\varepsilon=\tfrac{\ell}{2}\)，
+        <div class="math-block">\[\forall p\in\left[c-\tfrac\delta2,\,c\right]\ \ f(p)&gt;\ell-\tfrac{\ell}{2}=\tfrac{\ell}{2}&gt;0\ \Longrightarrow\ \left[c-\tfrac\delta2,\,c\right]\cap S=\varnothing\]</div>
+        又因 \(c\) 是上界，\((c,+\infty)\cap S=\varnothing\)。两式合并（p.79）
+        <div class="math-block">\[\left[c-\tfrac\delta2,\,+\infty\right)\cap S=\varnothing\ \Longrightarrow\ c-\tfrac\delta2\ \text{is an upper bound for } S\]</div>
+        但 \(c-\tfrac\delta2&lt;c=\sup S\)，与「\(c\) 是<b>最小</b>上界」矛盾。</div></div>
+      <div class="step"><div class="n">5</div><div class="t">两种情形都不可能，故 \(f(c)=0\)。（p.80 补记：对任意 \(\varnothing\ne A\subseteq[c,d]\)，有 \(\sup A,\inf A\in[c,d]\)，用于确认 \(c\in[a,b]\)。）</div></div>
+      <div class="qed">\(\square\) 证毕（手写第 79 页末尾画有方框）</div>
+      <div class="note green"><b>紧随其后的 IVT 应用（p.83–85）</b>：爬山问题——某人第 1 天 \(t_1\) 小时从 \(A\) 到 \(B\)、第 2 天 \(t_2\) 小时从 \(B\) 回 \(A\)，证明存在同一时刻位于同一地点。设 \(f(t),g(t)\) 为两天到原点的距离（均连续），令 \(h(t):=f(t)-g(t)\) 于 \([0,t_2]\)，则 \(h(0)=0-1=-1&lt;0\)，\(h(t_2)=f(t_2)-0\ge0\)；若 \(h(t_2)=0\) 已得证，否则由 <b>IVT</b> 得 \(\exists c\in(0,t_2)\) 使 \(h(c)=0\)，即 \(f(c)=g(c)\)。印刷版 <code>1. Limits.pdf</code> 39/39 的应用例题是证 \(4x^3-6x^2=-3x+2\) 在 1 与 2 之间有根。<code>12 01.pdf</code> 期末复习首页还写明「3 道证明题，其中一道来自 Part I 复习题」，可留意识别要证哪个定理。</div>
+      <div class="srcpages">
+        <a href="assets/04_0070.jpg" target="_blank"><img loading="lazy" src="assets/04_0070.jpg" alt=""><span>p.70 ℚ 反例</span></a>
+        <a href="assets/04_0071.jpg" target="_blank"><img loading="lazy" src="assets/04_0071.jpg" alt=""><span>p.71 完备性公理</span></a>
+        <a href="assets/04_0074.jpg" target="_blank"><img loading="lazy" src="assets/04_0074.jpg" alt=""><span>p.74 Pf of IVT</span></a>
+        <a href="assets/04_0075.jpg" target="_blank"><img loading="lazy" src="assets/04_0075.jpg" alt=""><span>p.75 c = sup S</span></a>
+        <a href="assets/04_0076.jpg" target="_blank"><img loading="lazy" src="assets/04_0076.jpg" alt=""><span>p.76 情形 1° 矛盾</span></a>
+        <a href="assets/04_0078.jpg" target="_blank"><img loading="lazy" src="assets/04_0078.jpg" alt=""><span>p.78 real proof</span></a>
+        <a href="assets/04_0079.jpg" target="_blank"><img loading="lazy" src="assets/04_0079.jpg" alt=""><span>p.79 · 证毕 □</span></a>
+        <a href="assets/04_0080.jpg" target="_blank"><img loading="lazy" src="assets/04_0080.jpg" alt=""><span>p.80 Remark</span></a>
+        <a href="assets/04_0084.jpg" target="_blank"><img loading="lazy" src="assets/04_0084.jpg" alt=""><span>p.84 爬山问题</span></a>
+        <a href="assets/04_0085.jpg" target="_blank"><img loading="lazy" src="assets/04_0085.jpg" alt=""><span>p.85 应用证毕</span></a>
+      </div>
+    </article>
+
+    <article class="proof" id="proof-evt">
+      <h4>① Extreme Value Theorem 的证明 <span class="src">3. applications.pdf / 09 29.pdf · 物理第 14–16 页 · 第 16 页以 \(\square\) 证毕</span></h4>
+      <p><b>前置事实（Boundedness Theorem）</b>：若 \(f\) 在闭区间 \([a,b]\) 上连续，则 \(f\) 在 \([a,b]\) 上有界。手写页第 14 页先画出两个反例（\(1/x\) 型、\(y=x^2\) on \((0,1)\)）说明「连续」与「闭区间」缺一不可，再写下这一事实，并标注 <i>"pf of the EVT"</i>。</p>
+      <p>只证 \(f\) 取到最大值（手写页注明：<i>"the proof for the min value can be done in a similar way"</i>，对 \(-f\) 应用结论即可）。</p>
+      <div class="step"><div class="n">1</div><div class="t">由有界性定理，存在 \(M&gt;0\) 使 \(\lvert f(x)\rvert\le M\) 对一切 \(x\in[a,b]\) 成立。</div></div>
+      <div class="step"><div class="n">2</div><div class="t">定义值域集合
+        <div class="math-block">\[S:=\lbrace\,f(c)\mid c\in[a,b]\,\rbrace\]</div>
+        则 \(S\ne\varnothing\)、\(S\subseteq\mathbb{R}\)，且 \(M\) 是 \(S\) 的一个上界。</div></div>
+      <div class="step"><div class="n">3</div><div class="t">由 <b>\(\mathbb{R}\) 的完备性</b>，\(S\) 在 \(\mathbb{R}\) 中有上确界，记
+        <div class="math-block">\[L:=\sup S\in\mathbb{R}\]</div></div></div>
+      <div class="step"><div class="n">4</div><div class="t">分两种情形：<br>(a) 若存在 \(c\in[a,b]\) 使 \(f(c)=L\)，则 \(f(c)\) 即最大值，证毕；<br>(b) 若不存在这样的 \(c\)，则 \(f(x)&lt;L\) 对所有 \(x\in[a,b]\) 成立。此时构造新函数
+        <div class="math-block">\[g(x):=\frac{1}{L-f(x)},\qquad x\in[a,b]\]</div></div></div>
+      <div class="step"><div class="n">5</div><div class="t">注意 ① \(g(x)&gt;0\)；② \(g\) 在 \([a,b]\) 上连续（分母恒正、\(f\) 连续）。再由有界性定理，存在 \(K&gt;0\) 使 \(g(x)\le K\)，即
+        <div class="math-block">\[\frac{1}{L-f(x)}\le K\ \Longrightarrow\ \frac1K\le L-f(x)\ \Longrightarrow\ f(x)\le L-\frac1K\quad(\forall x\in[a,b])\]</div></div></div>
+      <div class="step"><div class="n">6</div><div class="t">这说明 \(L-\frac1K\) 是 \(S\) 的一个上界，但 \(L-\frac1K&lt;L=\sup S\)，与「\(L\) 是<b>最小</b>上界」矛盾。故 (b) 不可能，只有 (a) 成立。</div></div>
+      <div class="qed">\(\square\) 证毕（手写第 16 页末尾画有方框）</div>
+      <div class="note red">严格性提醒：Boundedness Theorem 在这批 16 份讲义中只被当作 <i>"a fact"</i> 引用，<b>没有单独给出证明</b>（全 16 份核查：<code>3. applications.pdf</code> 物理 p.14 陈述、p.15 引用，<code>09 29.pdf</code> p.16 引用）。完备性公理在 Chapter 1 手写笔记里讲过并用于 <a href="#proof-ivt">IVT 的完整证明</a>，但从未被用来补证有界性定理。下面 <a href="#proof-boundedness">「补 · 有界性定理的标准证明」</a>给出讲义外的两种标准补证。</div>
+      <div class="srcpages">
+        <a href="assets/16_0014.jpg" target="_blank"><img loading="lazy" src="assets/16_0014.jpg" alt=""><span>3. applications p.14</span></a>
+        <a href="assets/16_0015.jpg" target="_blank"><img loading="lazy" src="assets/16_0015.jpg" alt=""><span>p.15</span></a>
+        <a href="assets/16_0016.jpg" target="_blank"><img loading="lazy" src="assets/16_0016.jpg" alt=""><span>p.16 · 证毕</span></a>
+        <a href="assets/06_0014.jpg" target="_blank"><img loading="lazy" src="assets/06_0014.jpg" alt=""><span>09 29 p.14 蓝字版</span></a>
+        <a href="assets/06_0016.jpg" target="_blank"><img loading="lazy" src="assets/06_0016.jpg" alt=""><span>09 29 p.16 蓝字版</span></a>
+      </div>
+    </article>
+
+    <article class="proof" id="proof-boundedness">
+      <h4>补 · 有界性定理的标准证明 <span class="src">讲义外补充 · 非课程内容</span></h4>
+      <div class="note red"><b>全 16 份讲义核查结论</b>：有界性定理只被<b>陈述并引用</b>，<b>没有任何一处给出证明</b>。<code>3. applications.pdf</code> 物理第 14 页写 <i>"In order to prove the EVT, we first discuss a fact: (Boundedness Thm)"</i>，第 15 页与 <code>09 29.pdf</code> 第 16 页写 <i>"by the boundedness Thm"</i>；第 27 页 Rolle 的证明又回头引用 EVT。下面两段是课外补充，用来把这条证明链最前端的缺口补上。</div>
+      <p><b>定理</b>：若 \(f\) 在闭区间 \([a,b]\) 上连续，则存在 \(M&gt;0\) 使 \(\lvert f(x)\rvert\le M\) 对一切 \(x\in[a,b]\) 成立。</p>
+      <p><b>路线 A · Bolzano–Weierstrass（反证法；最贴合本课程已有工具）</b></p>
+      <div class="step"><div class="n">1</div><div class="t">假设 \(f\) 在 \([a,b]\) 上无界，则对每个 \(n\in\mathbb{N}\) 可取 \(x_n\in[a,b]\) 使
+        <div class="math-block">\[\lvert f(x_n)\rvert&gt;n\]</div></div></div>
+      <div class="step"><div class="n">2</div><div class="t">数列 \((x_n)\subset[a,b]\) 有界。由 <b>Prop 5.4（单调有界收敛定理）</b>可推出 BW：任一数列都含单调子列，有界的单调子列必收敛。故存在子列 \(x_{n_k}\to x_0\)；因 \([a,b]\) 是闭区间，\(x_0\in[a,b]\)。</div></div>
+      <div class="step"><div class="n">3</div><div class="t">由 \(f\) 在 \(x_0\) 连续，\(\lim_{k\to\infty}f(x_{n_k})=f(x_0)\in\mathbb{R}\)，于是 \(\bigl(\lvert f(x_{n_k})\rvert\bigr)\) 有界；但构造给出 \(\lvert f(x_{n_k})\rvert&gt;n_k\to\infty\)，矛盾。</div></div>
+      <div class="qed">\(\square\) 故 \(f\) 在 \([a,b]\) 上有界</div>
+      <p style="margin-top:16px"><b>路线 B · 上确界（与讲义 EVT 证明完全同一套语言）</b></p>
+      <div class="step"><div class="n">1</div><div class="t">令
+        <div class="math-block">\[S:=\lbrace\,t\in[a,b]\mid f\ \text{is bounded on}\ [a,t]\,\rbrace\]</div>
+        \(a\in S\)（单点上有界），且 \(S\) 有上界 \(b\)。由 \(\mathbb{R}\) 的完备性，\(c:=\sup S\in[a,b]\) 存在。</div></div>
+      <div class="step"><div class="n">2</div><div class="t">若 \(c&lt;b\)：由 \(f\) 在 \(c\) 连续，取 \(\delta&gt;0\) 使 \(\lvert f(x)-f(c)\rvert&lt;1\) 当 \(\lvert x-c\rvert&lt;\delta\)，即 \(\lvert f(x)\rvert\le\lvert f(c)\rvert+1\)。又因 \(c=\sup S\)，可取 \(t\in S\) 且 \(t&gt;c-\delta/2\)，设 \(f\) 在 \([a,t]\) 上以 \(M_1\) 为界。则 \(f\) 在 \([a,\min\lbrace c+\delta/2,b\rbrace]\) 上以 \(\max\lbrace M_1,\lvert f(c)\rvert+1\rbrace\) 为界，故该端点属于 \(S\) 且严格大于 \(c\)，与 \(c=\sup S\) 矛盾。所以 \(c=b\)。</div></div>
+      <div class="step"><div class="n">3</div><div class="t">再由 \(f\) 在 \(b\) 连续，取 \(\delta&gt;0\) 使 \(\lvert f(x)\rvert\le\lvert f(b)\rvert+1\) 对 \(x\in(b-\delta,b]\) 成立；取 \(t\in S\) 且 \(t&gt;b-\delta\)，\(f\) 在 \([a,t]\) 上以 \(M_1\) 为界。于是对一切 \(x\in[a,b]\)
+        <div class="math-block">\[\lvert f(x)\rvert\le\max\lbrace M_1,\ \lvert f(b)\rvert+1\rbrace=:M\]</div></div></div>
+      <div class="qed">\(\square\) 证毕</div>
+      <div class="note green"><b>讲义里其实已经具备全部零件，只是没有回头用</b>：\(\mathbb{R}\) 的完备性公理与最小上界定义写在 <code>09 15.pdf</code> 手写第 71 页（<i>"completeness (axiom) for \(\mathbb{R}\)"</i>），第 74–79 页用 \(c=\sup S\) 完整证明了介值定理 IVT（第 79 页 \(\square\)，见 <a href="#proof-ivt">证明专区 · ⓪ IVT</a>）；单调有界收敛定理（Prop 5.4）在 <code>11 10.pdf</code> 印刷第 17–19 页（只陈述未证明）；「有界函数」的定义在 <code>09 08.pdf</code> 手写第 6 页；<code>11 17.pdf</code> 手写第 40 页还写有 <i>"Fact: \(\lim a_n=L\Rightarrow\lbrace a_n\rbrace\) is bounded"</i>。另外 <code>12 01.pdf</code> 手写第 13–14 页完整证了<b>另一个</b>命题：若 \(\lvert f'(x)\rvert\le M\) 在 \((0,1)\) 上成立，由 MVT 并固定 \(y=\tfrac12\) 得 \(\lvert f(x)\rvert\le M\cdot1+\lvert f(\tfrac12)\rvert\)，即「有界导数 ⇒ 有界函数」，这不是「连续 ⇒ 有界」。</div>
+    </article>
+
+    <article class="proof" id="proof-fermat">
+      <h4>② Fermat's Theorem 的证明 <span class="src">3. applications.pdf · 物理第 19 页</span></h4>
+      <p>设 \(f\) 在 \(c\) 取得局部极大值（极小值情形完全类似），且 \(f'(c)\) 存在。</p>
+      <div class="step"><div class="n">1</div><div class="t">\(f(c)\ge f(x)\) 对所有 \(x\in I\) 成立。取 \(\lvert h\rvert\) 足够小使 \(c+h\in I\)，则 \(f(c)\ge f(c+h)\)，即
+        <div class="math-block">\[f(c+h)-f(c)\le 0\]</div></div></div>
+      <div class="step"><div class="n">2</div><div class="t">若 \(h&gt;0\)，两边除以正数 \(h\) 得 \(\dfrac{f(c+h)-f(c)}{h}\le0\)，故右导数
+        <div class="math-block">\[f'(c)=\lim_{h\to0^+}\frac{f(c+h)-f(c)}{h}\le\lim_{h\to0}0=0\]</div></div></div>
+      <div class="step"><div class="n">3</div><div class="t">若 \(h&lt;0\)，除以负数不等号反向，\(\dfrac{f(c+h)-f(c)}{h}\ge0\)，故左导数
+        <div class="math-block">\[f'(c)=\lim_{h\to0^-}\frac{f(c+h)-f(c)}{h}\ge0\]</div></div></div>
+      <div class="step"><div class="n">4</div><div class="t">因 \(f'(c)\) 存在，左右导数必相等，于是 \(0\le f'(c)\le0\)，即 \(f'(c)=0\)。</div></div>
+      <div class="qed">\(\square\)</div>
+      <div class="srcpages"><a href="assets/16_0019.jpg" target="_blank"><img loading="lazy" src="assets/16_0019.jpg" alt=""><span>3. applications p.19</span></a>
+        <a href="assets/06_0019.jpg" target="_blank"><img loading="lazy" src="assets/06_0019.jpg" alt=""><span>09 29 p.19 蓝字版</span></a></div>
+    </article>
+
+    <article class="proof" id="proof-rolle">
+      <h4>③ Rolle's Theorem 的证明 <span class="src">3. applications.pdf · 物理第 27–28 页 · 第 28 页 \(\square\)</span></h4>
+      <div class="step"><div class="n">1</div><div class="t">不妨设 \(f(a)=f(b)=0\)（否则整体减去该常数）。若 \(f(x)\equiv0\) 于 \([a,b]\)，则 \((a,b)\) 中任取 \(c\) 都满足 \(f'(c)=0\)，证毕。</div></div>
+      <div class="step"><div class="n">2</div><div class="t">否则存在 \(x\in[a,b]\) 使 \(f(x)\ne0\)（为正或为负）。由 <b>EVT</b>，\(f\) 在 \([a,b]\) 上取到绝对最大值与绝对最小值。</div></div>
+      <div class="step"><div class="n">3</div><div class="t">因端点处 \(f(a)=f(b)=0\) 而内部存在非零值，故绝对最大／最小值点至少有一个落在<b>开区间</b> \((a,b)\) 内，记为 \(c_{\max}\) 或 \(c_{\min}\)（手写页蓝字批注：开区间，因为端点值已为 0）。</div></div>
+      <div class="step"><div class="n">4</div><div class="t">取 \(c=c_{\max}\) 或 \(c_{\min}\in(a,b)\)，则 (a) \(f(c)\ge f(x)\ \forall x\in(a,b)\) 或 (b) \(f(c)\le f(x)\ \forall x\in(a,b)\)。无论哪种，\(f\) 在 \(c\) 取得局部极值。由 <b>Fermat 定理</b> 得 \(f'(c)=0\)。</div></div>
+      <div class="qed">\(\square\)</div>
+      <div class="srcpages"><a href="assets/16_0027.jpg" target="_blank"><img loading="lazy" src="assets/16_0027.jpg" alt=""><span>p.27</span></a>
+        <a href="assets/16_0028.jpg" target="_blank"><img loading="lazy" src="assets/16_0028.jpg" alt=""><span>p.28 · 证毕</span></a></div>
+    </article>
+
+    <article class="proof" id="proof-mvt">
+      <h4>④ Mean Value Theorem 的证明 <span class="src">3. applications.pdf · 物理第 34–35 页 · 第 35 页 \(\square\)</span></h4>
+      <div class="step"><div class="n">1</div><div class="t">割线 \(\ell_{AB}\) 的斜率为 \(\dfrac{f(b)-f(a)}{b-a}\)，其方程
+        <div class="math-block">\[\ell_{AB}:\ y=\frac{f(b)-f(a)}{b-a}(x-a)+f(a)\]</div>
+        定义「函数值与割线之差」
+        <div class="math-block">\[g(x):=f(x)-\left[\frac{f(b)-f(a)}{b-a}(x-a)+f(a)\right]\]</div></div></div>
+      <div class="step"><div class="n">2</div><div class="t">验证 Rolle 的条件：① \(g\) 在 \([a,b]\) 连续；② \(g\) 在 \((a,b)\) 可导；③ \(g(a)=g(b)=0\)。</div></div>
+      <div class="step"><div class="n">3</div><div class="t">由 <b>Rolle 定理</b>，存在 \(c\in(a,b)\) 使 \(g'(c)=0\)。而
+        <div class="math-block">\[g'(c)=f'(c)-\frac{f(b)-f(a)}{b-a}=0\ \Longrightarrow\ f'(c)=\frac{f(b)-f(a)}{b-a}\]</div></div></div>
+      <div class="qed">\(\square\)</div>
+      <div class="srcpages"><a href="assets/16_0034.jpg" target="_blank"><img loading="lazy" src="assets/16_0034.jpg" alt=""><span>p.34 · 构造 g(x)</span></a>
+        <a href="assets/16_0035.jpg" target="_blank"><img loading="lazy" src="assets/16_0035.jpg" alt=""><span>p.35 · 证毕</span></a></div>
+    </article>
+
+    <article class="proof" id="proof-lhopital">
+      <h4>⑤ L'Hôpital 法则（\(\frac00\) 型）的证明 <span class="src">11 03.pdf · 物理第 58–60 页手写 + 印刷第 57 页 Theorem 4.4</span></h4>
+      <p>已知 \(\lim_{x\to a}f(x)=0,\ \lim_{x\to a}g(x)=0\)。</p>
+      <div class="step"><div class="n">1</div><div class="t">补定义使 \(f,g\) 在 \(a\) 处连续：
+        <div class="math-block">\[F(x)=\begin{cases}f(x),&amp;x\ne a\\ 0,&amp;x=a\end{cases}\qquad G(x)=\begin{cases}g(x),&amp;x\ne a\\ 0,&amp;x=a\end{cases}\]</div>
+        则 \(\lim_{x\to a}F(x)=0=F(a)\)，\(F\) 在 \(a\) 连续；\(G\) 同理。且在去心邻域内 \(F'=f',\ G'=g'\)。</div></div>
+      <div class="step"><div class="n">2</div><div class="t">设 \(x&gt;a\)（手写页注 "WLOG may assume \(a&lt;x\)"），在 \([a,x]\) 上对 \(F,G\) 应用 <b>Cauchy 中值定理</b>，存在 \(c\in(a,x)\) 使
+        <div class="math-block">\[\frac{F(x)-F(a)}{G(x)-G(a)}=\frac{F'(c)}{G'(c)}\quad\Longrightarrow\quad \frac{f(x)}{g(x)}=\frac{f'(c)}{g'(c)}\]</div></div></div>
+      <div class="step"><div class="n">3</div><div class="t">令 \(x\to a^+\) 时 \(c\to a^+\)，于是
+        <div class="math-block">\[\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{c\to a}\frac{f'(c)}{g'(c)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\]</div>
+        左极限同理，故双侧极限成立。</div></div>
+      <div class="note">手写第 60 页特意留了一句：\"Finally, also need to prove \(\frac{\infty}{\infty}\) and for \(x\to\infty\)\"，即本页只完成 \(\frac00\) 且 \(x\to a\) 的情形，其余型别需另行处理（通常取倒数／变量替换化归）。</div>
+      <div class="srcpages"><a href="assets/11_0058.jpg" target="_blank"><img loading="lazy" src="assets/11_0058.jpg" alt=""><span>11 03 p.58</span></a>
+        <a href="assets/11_0059.jpg" target="_blank"><img loading="lazy" src="assets/11_0059.jpg" alt=""><span>p.59 · Cauchy MVT</span></a>
+        <a href="assets/11_0060.jpg" target="_blank"><img loading="lazy" src="assets/11_0060.jpg" alt=""><span>p.60 · 待补情形</span></a></div>
+    </article>
+
+    <article class="proof" id="proof-series">
+      <h4>⑥ 级数线性性与比较判别法的手写推导 <span class="src">11 10.pdf · 物理第 35、37–39 页</span></h4>
+      <p><b>(a) 收敛级数的线性性</b>：设 \(\sum a_n,\ \sum b_n\) 收敛，则 \(\sum(a_n+b_n)\) 收敛且</p>
+      <div class="math-block">\[\sum_{n=1}^{\infty}(a_n+b_n)=\sum_{n=1}^{\infty}a_n+\sum_{n=1}^{\infty}b_n\]</div>
+      <p>手写证明：按定义展开部分和，\(\lim_{n\to\infty}\bigl[(a_1+b_1)+\cdots+(a_n+b_n)\bigr]=\lim_{n\to\infty}\bigl[(a_1+\cdots+a_n)+(b_1+\cdots+b_n)\bigr]\)，再用极限的加法法则。</p>
+      <p><b>(b) 比较判别法的证明骨架</b>：设 \(0\le a_n\le b_n\) 且 \(\sum b_n\) 收敛。记 \(S_n=\sum_{k=1}^n a_k,\ B_n=\sum_{k=1}^n b_k\)。</p>
+      <div class="step"><div class="n">1</div><div class="t">\(S_n=a_1+\cdots+a_n\le a_1+\cdots+a_n+a_{n+1}=S_{n+1}\)（因 \(a_{n+1}\ge0\)），故 \(\lbrace S_n\rbrace\) <b>单调递增</b>。</div></div>
+      <div class="step"><div class="n">2</div><div class="t">\(\sum b_n\) 收敛意味着 \(\lim_{n\to\infty}B_n\) 存在，因而 \(B_n\) <b>有上界</b>；又 \(S_n\le B_n\)，故 \(S_n\) 也有上界。</div></div>
+      <div class="step"><div class="n">3</div><div class="t">由 <b>Prop 5.4（单调有界收敛定理）</b>，\(\lim S_n\) 存在，即 \(\sum a_n\) 收敛。</div></div>
+      <div class="qed">\(\square\)</div>
+      <div class="srcpages"><a href="assets/12_0035.jpg" target="_blank"><img loading="lazy" src="assets/12_0035.jpg" alt=""><span>11 10 p.35</span></a>
+        <a href="assets/12_0037.jpg" target="_blank"><img loading="lazy" src="assets/12_0037.jpg" alt=""><span>p.37</span></a>
+        <a href="assets/12_0038.jpg" target="_blank"><img loading="lazy" src="assets/12_0038.jpg" alt=""><span>p.38</span></a>
+        <a href="assets/12_0039.jpg" target="_blank"><img loading="lazy" src="assets/12_0039.jpg" alt=""><span>p.39</span></a></div>
+    </article>
+  </section>
+
+  <!-- ==================== EXTRA ==================== -->
+  <section class="chapter" id="extra" data-ch="6">
+    <div class="ch-head"><div class="ch-num" style="font-size:26px">＋</div><h2>补充讲义、习题课与期末复习</h2></div>
+    <div class="ch-meta">纯手写资料，不便归入单一章节：<code>10 13.pdf</code>（期中习题课）、<code>12 01.pdf</code>（期末复习 / Final Exam 考点清单）；另有 <code>09 01.pdf</code> <code>09 08.pdf</code>（Ch1 ε-δ 手写，已归入第 1 章）、<code>10 27.pdf</code>（Ch4 手写，已归入第 4 章）</div>
+    <div class="grid">
+      <div class="card"><div class="card-h"><span class="tag">10 13</span>期中习题课</div><div class="card-b">
+        <p>19 页全手写，主题为极限与连续的性质证明：由 \(\lim_{x\to a}f(x)\) 存在推导 \(f\) 与 \(g\) 的和差积商的极限、\(f(x)=f(a)+(x-a)g(x)\) 型的可导性讨论、\(\lvert f(x)\rvert\) 与 \(f(x)^2\) 的极限、分段函数的连续性判定等。</p>
+        <p class="src">10 13.pdf · 19 页</p></div></div>
+      <div class="card"><div class="card-h"><span class="tag">12 01</span>期末复习提纲</div><div class="card-b">
+        <p>25 页手写，首页列出 Final 范围与考点（数列 / 绝对收敛 / 比较判别 / 完备性 / 幂级数等），随后是大量极限与级数例题，例如 \(\lim_{n\to\infty}\frac{3n+\sqrt{9n^2+1}}{\sqrt{n+1}+\sqrt{n}}\)、\(\lim_{n\to\infty}\bigl(\sqrt{n^2+3n}-n\bigr)\) 的有理化计算。</p>
+        <p class="src">12 01.pdf · 25 页</p></div></div>
+    </div>
+    <h3 class="sec">全部手写原页</h3>
+    <div class="gal-box"><button class="load-btn" data-ch="6" data-kind="hand">展开补充手写页</button><div class="gallery" id="g-6-hand"></div></div>
+  </section>
+
+  <!-- ==================== INDEX ==================== -->
+  <section class="chapter" id="index" data-ch="index">
+    <div class="ch-head"><div class="ch-num" style="font-size:26px">≡</div><h2>文件索引与使用说明</h2></div>
+    <div class="ch-meta">16 份 PDF 全部登记在册；同一章的 PPT 只取一份代表版本嵌入，其余版本的手写批注全部保留</div>
+    <table class="idx"><thead><tr><th>#</th><th>文件名</th><th>章节</th><th>页数</th><th>印刷/手写</th><th>用途</th></tr></thead>
+      <tbody id="idxbody"></tbody></table>
+    <script>
+    (function(){
+      var D=window.MA_DATA||{files:{}};
+      var notes={
+        '01':'Ch0 整理版，唯一有文字层的第 0 章','02':'Ch1 ε-δ 定义手写推导','03':'Ch1 极限计算手写',
+        '04':'Ch1 课堂版（PPT 与 1. Limits 重复，保留 24 页手写批注）','05':'Ch2 课堂版，21 页手写批注',
+        '06':'Ch3 课堂版（蓝字手写），含 EVT 证明','07':'Ch1 整理版',
+        '08':'期中习题课，全手写','09':'Ch4 早期版，PPT 与 11 03 重复','10':'Ch4 同期课堂手写',
+        '11':'Ch4 课堂版，含 L’Hôpital 手写证明','12':'Ch5 第一次课，印刷 PPT 代表版',
+        '13':'Ch5 第二次课，34 页手写','14':'Ch5 第三次课，17 页手写','15':'期末复习提纲，全手写',
+        '16':'Ch3 整理版（红字手写），含 EVT 完整证明'};
+      var chn={'0':'Ch 0','1':'Ch 1','2':'Ch 2','3':'Ch 3','4':'Ch 4','5':'Ch 5','6':'补充'};
+      var tb=document.getElementById('idxbody'), n=0;
+      Object.keys(D.files).sort().forEach(function(k){
+        var f=D.files[k]; n++;
+        var tr=document.createElement('tr');
+        tr.innerHTML='<td class="num">'+n+'</td><td><b>'+f.name+'</b></td><td>'+chn[f.chapter]+'</td>'+
+          '<td class="num">'+f.total+'</td><td class="num">'+f.ppt+' / '+f.hand+'</td>'+
+          '<td>'+(notes[k]||'')+'</td>';
+        tb.appendChild(tr);
+      });
+    })();
+    </script>
+    <h3 class="sec">使用说明</h3>
+    <div class="grid">
+      <div class="card"><div class="card-h">公式</div><div class="card-b"><p>全站公式以 LaTeX 书写并由 KaTeX 渲染；<b>点击任意公式</b>可复制其 LaTeX 源码，方便粘贴到笔记。KaTeX 的样式、脚本与 20 个字体文件已随网页一并本地内置，<b>完全离线可用</b>。</p></div></div>
+      <div class="card"><div class="card-h">原页对照</div><div class="card-b"><p>每章末尾的「课堂手写笔记」与「原 PPT 页」默认收起，点击按钮后懒加载缩略图；点击缩略图进入放大视图，支持左右方向键翻页、Esc 关闭。证明专区每条目下方直接附对应手写原页。</p></div></div>
+      <div class="card"><div class="card-h">检索与主题</div><div class="card-b"><p>顶部搜索框跨章节检索所有定理卡片与证明文本（即时过滤并统计命中数）；左侧章节导航可跳转，右上角可切换明暗主题，偏好会保存在本机。</p></div></div>
+      <div class="card"><div class="card-h">页码口径</div><div class="card-b"><p>本页所有「p.」均指 <b>PDF 物理页序</b>（阅读器里显示的第几页）。印刷页码形如 <code>7 / 40</code>；手写笔记页是插入页，<b>没有印刷页码</b>，夹在印刷第 7 页与第 8 页之间，这也是容易漏看它们的原因。</p></div></div>
+    </div>
+  </section>
+
+
+  <footer>
+    <p>MA1300 复习手册 · 依据 <code>D:\ma1300</code> 下 16 份 PDF 整理。印刷 PPT 内容按章节取代表版本去重，同一章后续课堂版本的手写批注全部保留。公式由 KaTeX 渲染，点击可复制 LaTeX 源码。</p>
+    <p>说明：Chapter 3–5 的讲义为扫描件（无文字层），本页的定义/定理依据原页逐页核对后以 LaTeX 重写；原页截图均已附在各章末尾，便于逐字对照。</p>
+  </footer>
+</div>
+
+<button class="btn" id="toTop" title="回到顶部">↑</button>
+<div id="lb"><span class="close">&times;</span><span class="nav prev">‹</span><img id="lbimg" src="" alt=""><span class="nav next">›</span><div class="cap" id="lbcap"></div></div>
+
+<script>
+(function(){
+  var D = window.MA_DATA || {pages:{},files:{}};
+  var CHNAME = {'0':'Chapter 0 · Functions','1':'Chapter 1 · Limits','2':'Chapter 2 · Derivatives',
+    '3':'Chapter 3 · Applications','4':'Chapter 4 · Inverse Functions',
+    '5':'Chapter 5 · Sequences & Series','6':'补充 · 习题课与期末复习'};
+
+  /* ---- math ---- */
+  window.addEventListener('DOMContentLoaded', function(){
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {delimiters:[
+        {left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}
+      ], throwOnError:false});
+      document.body.classList.add('math-ready');
+      document.querySelectorAll('.katex').forEach(function(k){
+        k.style.cursor='pointer'; k.title='点击复制 LaTeX';
+        k.addEventListener('click', function(){
+          var a=k.querySelector('annotation[encoding="application/x-tex"]');
+          if(!a) return;
+          var t=a.textContent;
+          if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast('已复制 LaTeX：'+t.slice(0,40)+'…'); });
+        });
+      });
+    } else { document.body.classList.add('no-math'); }
+    initNav(); initGalleries(); initSearch(); initTheme();
+  });
+
+  function toast(msg){
+    var d=document.createElement('div'); d.textContent=msg;
+    d.style.cssText='position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#2f31a6;color:#fff;padding:9px 18px;border-radius:9px;font-size:12.5px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+    document.body.appendChild(d); setTimeout(function(){d.remove();},1800);
+  }
+
+  /* ---- nav highlight ---- */
+  function initNav(){
+    var links=[].slice.call(document.querySelectorAll('#nav a'));
+    var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+    function upd(){
+      var y=window.scrollY+120, cur=0;
+      targets.forEach(function(t,i){ if(t && t.offsetTop<=y) cur=i; });
+      links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+      document.getElementById('toTop').style.display = window.scrollY>500?'block':'none';
+    }
+    window.addEventListener('scroll',upd,{passive:true}); upd();
+  }
+
+  /* ---- galleries ---- */
+  var lbList=[], lbIdx=0;
+  function initGalleries(){
+    document.querySelectorAll('.load-btn').forEach(function(btn){
+      var ch=btn.dataset.ch, kind=btn.dataset.kind;
+      var list=(D.pages[ch]&&D.pages[ch][kind])||[];
+      btn.textContent='展开 '+(kind==='hand'?'手写笔记':'原 PPT 页')+'（'+list.length+' 张）';
+      if(!list.length){btn.disabled=true;btn.textContent='本章无'+(kind==='hand'?'手写笔记':'原 PPT 页');return;}
+      btn.addEventListener('click',function(){
+        var box=document.getElementById('g-'+ch+'-'+kind);
+        if(box.dataset.done){ box.classList.toggle('hide'); btn.textContent=box.classList.contains('hide')?btn.dataset.closed:btn.dataset.open; return; }
+        btn.dataset.open='收起 '+(kind==='hand'?'手写笔记':'原 PPT 页');
+        btn.dataset.closed=btn.textContent;
+        list.forEach(function(it){
+          var b=document.createElement('button');
+          b.className='thumb'+(kind==='hand'?' hand':'');
+          b.innerHTML='<img loading="lazy" src="'+it.s+'" alt=""><span class="lb">'+escapeHtml(it.f)+' · p.'+it.p+'</span>';
+          b.addEventListener('click',function(){ openLb(box,it); });
+          box.appendChild(b);
+        });
+        box.dataset.done='1'; btn.textContent=btn.dataset.open;
+      });
+    });
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function openLb(box,item){
+    lbList=[].slice.call(box.querySelectorAll('.thumb'));
+    lbIdx=lbList.indexOf(document.activeElement);
+    if(lbIdx<0) lbIdx=lbList.findIndex(function(b){return b.querySelector('img').getAttribute('src')===item.s;});
+    if(lbIdx<0) lbIdx=0;
+    showLb();
+  }
+  function showLb(){
+    var b=lbList[lbIdx]; if(!b) return;
+    var img=b.querySelector('img'), cap=b.querySelector('.lb');
+    document.getElementById('lbimg').src=img.getAttribute('src');
+    document.getElementById('lbcap').textContent=cap.textContent+'  ('+(lbIdx+1)+' / '+lbList.length+')';
+    document.getElementById('lb').classList.add('on');
+  }
+  document.getElementById('lb').addEventListener('click',function(e){
+    if(e.target.classList.contains('close')||e.target.id==='lb'){this.classList.remove('on');return;}
+    if(e.target.classList.contains('prev')){lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb();}
+    if(e.target.classList.contains('next')){lbIdx=(lbIdx+1)%lbList.length;showLb();}
+  });
+  document.addEventListener('keydown',function(e){
+    var on=document.getElementById('lb').classList.contains('on');
+    if(!on) return;
+    if(e.key==='Escape') document.getElementById('lb').classList.remove('on');
+    if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb();}
+    if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%lbList.length;showLb();}
+  });
+
+  /* ---- search ---- */
+  function initSearch(){
+    var q=document.getElementById('q'), info=document.getElementById('searchinfo');
+    var items=[].slice.call(document.querySelectorAll('.card,.proof'));
+    items.forEach(function(el){ el.dataset.txt=(el.textContent||'').toLowerCase().replace(/\s+/g,' '); });
+    q.addEventListener('input',function(){
+      var s=q.value.trim().toLowerCase();
+      if(!s){ items.forEach(function(el){el.classList.remove('hide');}); info.textContent=''; return; }
+      var n=0;
+      items.forEach(function(el){
+        var hit=el.dataset.txt.indexOf(s)>=0;
+        el.classList.toggle('hide',!hit); if(hit)n++;
+      });
+      info.textContent='命中 '+n+' 条';
+    });
+  }
+
+  /* ---- theme / top ---- */
+  function initTheme(){
+    if(localStorage.getItem('ma-dark')==='1') document.body.classList.add('dark');
+    document.getElementById('theme').addEventListener('click',function(){
+      document.body.classList.toggle('dark');
+      localStorage.setItem('ma-dark',document.body.classList.contains('dark')?'1':'0');
+    });
+    document.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  }
+})();
+</script>
+</body>
+</html>
